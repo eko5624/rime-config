@@ -29,7 +29,7 @@ switches:
     states: [ 💀, 😄 ]
     reset: 1
   - options: [ default, 7columns, 18keys ]
-    states: [ ➉列, ➆列, ⑱键 ]
+    states: [ ㉖键, ⑦列, ⑱键 ]
     reset: 0  
   - name: ascii_mode
     states: [ 中, 英 ]
