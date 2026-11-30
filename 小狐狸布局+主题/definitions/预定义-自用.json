@@ -28,6 +28,26 @@
       "meta": [ "SHIFT" ] }
   },  
   "macros": {
+    "成对符号()": [
+      { "ref": "rime.parenleft" },
+      { "ref": "rime.parenright" },
+      { "ref": "rime.Left" }
+    ],
+    "成对符号[]": [
+      { "ref": "rime.bracketleft" },
+      { "ref": "rime.bracketright" },
+      { "ref": "rime.Left" }
+    ],
+    "成对符号{}": [
+      { "ref": "rime.braceleft" },
+      { "ref": "rime.braceright" },
+      { "ref": "rime.Left" }
+    ],
+    "成对符号《》": [
+      { "ref": "rime.less" },
+      { "ref": "rime.greater" },
+      { "ref": "rime.Left" }
+    ],
     "clear_all": [
       { "action": "select_all" },
       { "action": "delete" }
