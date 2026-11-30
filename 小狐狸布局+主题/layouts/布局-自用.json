@@ -667,7 +667,7 @@
                 { "ref": "rime.b", "swipe": { "up": { "ref": "rime.semicolon", "label": ";" }, "down": null } },
                 { "ref": "rime.n", "swipe": { "up": { "label": "颜文字", "action": { "type": "switch_layout", "layout": "kaomoji" } }, "down": null } },
                 {
-                  "ref": "rime.BackSpace",
+                  "ref": "qwerty.backspace",
                   "weight": 1.0,
                   "keyType": "FUNCTION",
                   "icon": "退格键",
