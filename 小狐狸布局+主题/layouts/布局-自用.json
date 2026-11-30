@@ -290,7 +290,7 @@
     },
     "qwerty.space": {
       "ref": "rime.space",
-      "icon": "空格键",
+      "icon": "custom.space",
       "keyType": "LETTER",
       "textSize": 16,
       "hintTextSize": 0,
@@ -614,363 +614,59 @@
           "rows": [
             {
               "keys": [
-                { "ref": "rime.q", "label": "Q", "swipe": { "up": { "ref": "rime.1" }, "down": null }, "longPress": { "ref": "rime.Q" } },
-                { "ref": "rime.w", "label": "W", "swipe": { "up": { "ref": "rime.2" }, "down": null }, "longPress": { "ref": "rime.W" } },
-                { "ref": "rime.e", "label": "E", "swipe": { "up": { "ref": "rime.3" }, "down": null }, "longPress": { "ref": "rime.E" } },
-                { "ref": "rime.t", "label": "T", "swipe": { "up": { "ref": "rime.4" }, "down": null }, "longPress": { "ref": "rime.T" } },
-                { "ref": "rime.i", "label": "I", "swipe": { "up": { "ref": "rime.5" }, "down": null }, "longPress": { "ref": "rime.I" } },
-                { "ref": "rime.o", "label": "O", "swipe": { "up": { "ref": "rime.6" }, "down": null }, "longPress": { "ref": "rime.O" } },
-                { "ref": "rime.p", "label": "P", "swipe": { "up": { "ref": "rime.7" }, "down": null }, "longPress": { "ref": "rime.P" } }
+                { "ref": "qwerty.q" },
+                { "ref": "qwerty.w", "override": { "swipe": { "down": { "ref": "rime.1", "label": "1" } } } },
+                { "ref": "qwerty.e", "override": { "swipe": { "down": { "ref": "rime.2", "label": "2" } } } },
+                { "ref": "qwerty.t", "override": { "swipe": { "down": { "ref": "rime.3", "label": "3" } } } },
+                { "ref": "qwerty.i", "override": { "swipe": { "down": { "ref": "rime.4", "label": "4" } } } },
+                { "ref": "qwerty.o", "override": { "swipe": { "down": { "ref": "rime.5", "label": "5" } } } },
+                { "ref": "qwerty.p" }
               ]
             },
             {
               "keys": [
-                { "ref": "rime.a", "label": "A", "swipe": { "up": { "ref": "foxy.SelectAll", "label": "全选" }, "down": { "label": "选行", "macro": "select_current_line" } }, "longPress": { "ref": "rime.A" } },
-                { "ref": "rime.s", "label": "S", "swipe": { "up": { "ref": "rime.at" }, "down": null }, "longPress": { "ref": "rime.S" } },
-                { "ref": "rime.r", "label": "R", "swipe": { "up": { "ref": "rime.8" }, "down": null }, "longPress": { "ref": "rime.R" } },
-                { "ref": "rime.y", "label": "Y", "swipe": { "up": { "ref": "rime.9" }, "down": null }, "longPress": { "ref": "rime.Y" } },
-                { "ref": "rime.u", "label": "U", "label": "Q", "swipe": { "up": { "ref": "rime.0" }, "down": null }, "longPress": { "ref": "rime.U" } },
-                { "ref": "rime.k", "label": "K", "swipe": { "up": { "ref": "rime.colon", "label": "：" }, "down": null }, "longPress": { "ref": "rime.K" } },
-                { "ref": "rime.l", "label": "L", "swipe": { "up": { "ref": "rime.quotedbl", "label": "\"" }, "down": null }, "longPress": { "ref": "rime.L" } }
+                { "ref": "qwerty.a" },
+                { "ref": "qwerty.s", "override": { "swipe": { "down": { "ref": "rime.6", "label": "6" } } } },
+                { "ref": "qwerty.r", "override": { "swipe": { "down": { "ref": "rime.7", "label": "7" } } } },
+                { "ref": "qwerty.y", "override": { "swipe": { "down": { "ref": "rime.8", "label": "8" } } } },
+                { "ref": "qwerty.u", "override": { "swipe": { "down": { "ref": "rime.9", "label": "9" } } } },
+                { "ref": "qwerty.k", "override": { "swipe": { "down": { "ref": "rime.0", "label": "0" } } } },
+                { "ref": "qwerty.l" }
               ]
             },
             {
               "keys": [
-                { "ref": "rime.z", "label": "Z", "swipe": { "up": { "label": "( )", "macro": "成对符号()" }, "down": null }, "longPress": { "ref": "rime.Z" } },
-                { "ref": "rime.d", "label": "D", "swipe": { "up": { "label": "{ }", "macro": "成对符号{}" }, "down": null }, "longPress": { "ref": "rime.D" } },
-                { "ref": "rime.f", "label": "F", "swipe": { "up": { "ref": "rime.minus" }, "down": null }, "longPress": { "ref": "rime.F" } },
-                { "ref": "rime.g", "label": "G", "swipe": { "up": { "ref": "rime.asciitilde" }, "down": null }, "longPress": { "ref": "rime.G" } },
-                { "ref": "rime.h", "label": "H", "swipe": { "up": { "ref": "rime.backslash" }, "down": null }, "longPress": { "ref": "rime.H" } },
-                { "ref": "rime.j", "label": "J", "swipe": { "up": { "ref": "rime.slash" }, "down": null }, "longPress": { "ref": "rime.J" } },
-                { "ref": "rime.m", "label": "M", "swipe": { "up": { "ref": "rime.exclam" }, "down": null }, "longPress": { "ref": "rime.M" } }
+                { "ref": "qwerty.z" },
+                { "ref": "qwerty.d" },
+                { "ref": "qwerty.f" },
+                { "ref": "qwerty.g" },
+                { "ref": "qwerty.h", "override": { "swipe": { "down": { "macro": "select_current_line", "label": "选行" } } } },
+                { "ref": "qwerty.j", "override": { "swipe": { "down": { "ref": "rime.Home", "label": "行首" } } } },
+                { "ref": "qwerty.m", "override": { "swipe": { "down": { "ref": "rime.End", "label": "行尾" } } } },
               ]
             },
             {
               "keys": [
-                {
-                  "ref": "foxy.Shift",
-                  "weight": 1.0,
-                  "keyType": "FUNCTION",
-                  "icon": "上档键",
-                  "colors": { "background": "#B8AEA5", "text": "#FF383430", "hint": "#A8383430", "hintTop": "#A8383430", "hintBottom": "#A8383430", "hintLeft": "#A8383430", "hintRight": "#A8383430" },
-                  "doubleTap": { "label": "⇪", "action": { "type": "modifier", "modifier": "SHIFT", "state": "LOCKED" } },
-                  "variants": [ { "when": { "rime": { "composing": true } }, "label": " ↹ ", "icon": null, "modifier": null, "ref": "rime.Tab" } ]
-                },
-                { "ref": "rime.x", "label": "X", "swipe": { "up": { "ref": "foxy.Cut", "label": "剪切" }, "down": null }, "longPress": { "ref": "rime.X" } },
-                { "ref": "rime.c", "label": "C", "swipe": { "up": { "ref": "foxy.Copy", "label": "复制" }, "down": null }, "longPress": { "ref": "rime.C" } },
-                { "ref": "rime.v", "label": "V", "swipe": { "up": { "ref": "foxy.Paste", "label": "粘贴" }, "down": null }, "longPress": { "ref": "rime.V" } },
-                { "ref": "rime.b", "label": "B", "swipe": { "up": { "ref": "rime.semicolon", "label": ";" }, "down": null }, "longPress": { "ref": "rime.B" } },
-                { "ref": "rime.n", "label": "N", "swipe": { "up": { "label": "颜文字", "action": { "type": "switch_layout", "layout": "kaomoji" } }, "down": null }, "longPress": { "ref": "rime.N" } },
-                {
-                  "ref": "qwerty.backspace",
-                  "weight": 1.0,
-                  "keyType": "FUNCTION",
-                  "icon": "退格键",
-                  "longPress": { "repeat": true, "action": { "type": "key", "key": "BACKSPACE" } },
-                  "colors": { "background": "#C9B9B0", "text": "#FF383430", "hint": "#A8383430", "hintTop": "#A8383430", "hintBottom": "#A8383430", "hintLeft": "#A8383430", "hintRight": "#A8383430" }
-                }
+                { "ref": "qwerty.shift", "weight": 1.0 },
+                { "ref": "qwerty.x" },
+                { "ref": "qwerty.c" },
+                { "ref": "qwerty.v" },
+                { "ref": "qwerty.b" },
+                { "ref": "qwerty.n" },
+                { "ref": "qwerty.backspace", "weight": 1.0 }
               ]
             },
-            [
-              {
-                "ref": "foxy.LayoutNumpad",
-                "weight": 1.3,
-                "keyType": "FUNCTION",
-                "label": "123",
-                "tap": { "action": { "type": "switch_layout", "layout": "numpad" } },
-                "swipe": { "up": { "type": "switch_layout", "layout": "symbols", "label": "中符" }, "down": null },
-                "colors": { "background": "#9EAD9F", "text": "#FF2F2B27", "hint": "#A82F2B27", "hintTop": "#A82F2B27", "hintBottom": "#A82F2B27", "hintLeft": "#A82F2B27", "hintRight": "#A82F2B27" }               
-              },
-              {
-                "ref": "rime.comma",
-                "weight": 1.0,
-                "swipe": { "up": { "type": "switch_layout", "layout": "英符", "label": "英符" } },
-                "colors": { "background": "#B0BCC9", "hintTop": "#A82F2B27", "text": "#FF2F2B27", "hint": "#A82F2B27", "hintBottom": "#A82F2B27", "hintLeft": "#A82F2B27", "hintRight": "#A82F2B27" },
-                "hintTextSize": { "up": 15.0 }
-              },
-              {
-                "ref": "qwerty.space",
-                "icon": "空格键",
-                "weight": 2.5
-              },
-              {
-                "ref": "rime.period",
-                "weight": 1.0,
-                "swipe": { "up": { "label": "?", "ref": "rime.question" } },
-                "colors": { "background": "#B0BCC9", "hintTop": "#A82F2B27", "text": "#FF2F2B27", "hint": "#A82F2B27", "hintBottom": "#A82F2B27", "hintLeft": "#A82F2B27", "hintRight": "#A82F2B27" },
-                "hintTextSize": { "up": 15.0 }
-              },
-              {
-                "ref": "rime.Return",
-                "weight": 1.3,
-                "icon": "回车键",
-                "colors": { "background": "#BEB4A4", "text": "#FF383430", "hint": "#A8383430", "hintTop": "#A8383430", "hintBottom": "#A8383430", "hintLeft": "#A8383430", "hintRight": "#A8383430" },
-                "variants": [ { "when": { "rime": { "composing": true } }, "tap": { "ref": "rime.Escape" }, "label": "⎋", "icon": "" } ]
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    "中符": {
-      "sections": [
-        {
-          "type": "rows",
-          "rows": [
-            {
+            {  
               "keys": [
-                { "ref": "rime.a", "tap": { "type": "text", "text": "（", "label": "(" } },
-                { "tap": { "type": "text", "text": "）", "label": ")" } },
-                { "tap": { "type": "text", "text": "[", "label": "[" } },
-                { "tap": { "type": "text", "text": "]", "label": "]" } },
-                { "tap": { "type": "text", "text": "——", "label": "——" } },
-                { "tap": { "type": "text", "text": "【", "label": "【" } },
-                { "tap": { "type": "text", "text": "】", "label": "】" } },
-                { "tap": { "type": "text", "text": "「", "label": "「" } },
-                { "tap": { "type": "text", "text": "」", "label": "」" } }
-              ]
-            },
-            {
-              "keys": [
-                { "tap": { "type": "text", "text": "《", "label": "《" } },
-                { "tap": { "type": "text", "text": "》", "label": "》" } },
-                { "tap": { "type": "text", "text": "：", "label": "：" } },
-                { "tap": { "type": "text", "text": "；", "label": "；" } },
-                { "tap": { "type": "text", "text": "“", "label": "“" } },
-                { "tap": { "type": "text", "text": "”", "label": "”" } },
-                { "tap": { "type": "text", "text": "‘", "label": "‘" } },
-                { "tap": { "type": "text", "text": "’", "label": "’" } },
-                { "tap": { "type": "text", "text": "·", "label": "·" } }
-              ]
-            },
-            {
-              "keys": [
-                { "tap": { "type": "text", "text": "_", "label": "_" } },
-                { "tap": { "type": "text", "text": "~", "label": "~" } },
-                { "tap": { "type": "text", "text": "@", "label": "@" } },
-                { "tap": { "type": "text", "text": "#", "label": "#" } },
-                { "tap": { "type": "text", "text": "%", "label": "%" } },
-                { "tap": { "type": "text", "text": "¥", "label": "¥" } },
-                {
-                  "weight": 1.0,
-                  "tap": { "label": "​ ​、", "type": "text", "text": "​ ​、" },
-                  "longPress": { "label": "​ ​、", "type": "text", "text": "​ ​、" }
-                },
-                { "tap": { "type": "text", "text": ">", "label": ">" } },
-                { "tap": { "type": "text", "text": "<", "label": "<" } }
-              ]
-            },
-            {
-              "keys": [
-                { "tap": { "type": "text", "text": "+", "label": "+" } },
-                { "tap": { "type": "text", "text": "-", "label": "-" } },
-                { "tap": { "type": "text", "text": "*", "label": "*" } },
-                { "tap": { "type": "text", "text": "×", "label": "×" } },
-                { "tap": { "type": "text", "text": "……", "label": "…" } },
-                { "tap": { "type": "text", "text": "/", "label": "/" } },
-                { "tap": { "type": "text", "text": "÷", "label": "÷" } },
-                { "tap": { "type": "text", "text": "=", "label": "=" } },
-                { "tap": { "type": "text", "text": "≠", "label": "≠" } }
-              ]
-            },
-            {
-              "keys": [
-                {
-                  "tap": { "type": "switch_layout", "layout": "default", "label": "⇦" },
-                  "weight": 1.3,
-                  "colors": {
-                    "background": "#9EAD9F",
-                    "text": "#FF2F2B27",
-                    "hint": "#A82F2B27",
-                    "hintTop": "#A82F2B27",
-                    "hintBottom": "#A82F2B27",
-                    "hintLeft": "#A82F2B27",
-                    "hintRight": "#A82F2B27" },
-                  "icon": "返回键"
-                },
-                {
-                  "tap": { "ref": "foxy.Spacer" },
-                  "weight": 0.2,
-                  "colors": {
-                    "text": "#00FFFFFF",
-                    "background": "#00FFFFFF",
-                    "border": "#00FFFFFF",
-                    "hint": "#00FFFFFF",
-                    "shadow": "#00FFFFFF",
-                    "pressed": "#00FFFFFF",
-                    "hintTop": "#00FFFFFF",
-                    "hintBottom": "#00FFFFFF",
-                    "hintLeft": "#00FFFFFF",
-                    "hintRight": "#00FFFFFF",
-                    "states": {
-                      "pressed": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" },
-                      "modifierLocked": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" },
-                      "modifierActive": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" }
-                    }
-                  }
-                },
-                { "tap": { "type": "text", "text": "，", "label": "，" } },
-                { "tap": { "type": "text", "text": "。", "label": "。" } },
-                { "tap": { "type": "text", "text": "？", "label": "？" } },
-                { "tap": { "type": "text", "text": "！", "label": "！" } },
-                { "tap": { "type": "switch_layout", "layout": "英符", "label": "☩" } },
-                {
-                  "tap": { "ref": "foxy.Spacer" },
-                  "weight": 0.2,
-                  "colors": {
-                    "text": "#00FFFFFF",
-                    "background": "#00FFFFFF",
-                    "border": "#00FFFFFF",
-                    "hint": "#00FFFFFF",
-                    "shadow": "#00FFFFFF",
-                    "pressed": "#00FFFFFF",
-                    "hintTop": "#00FFFFFF",
-                    "hintBottom": "#00FFFFFF",
-                    "hintLeft": "#00FFFFFF",
-                    "hintRight": "#00FFFFFF",
-                    "states": {
-                      "pressed": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" },
-                      "modifierLocked": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" },
-                      "modifierActive": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" }
-                    }
-                  }
-                },
-                {
-                  "tap": { "ref": "rime.BackSpace" },
-                  "weight": 1.3,
-                  "colors": {
-                    "background": "#FFC9B9B0",
-                    "text": "#FF383430",
-                    "hint": "#A8383430",
-                    "hintTop": "#A8383430",
-                    "hintBottom": "#A8383430",
-                    "hintLeft": "#A8383430",
-                    "hintRight": "#A8383430"
-                  },
-                  "icon": "退格键"
-                }
+                { "ref": "qwerty.layout" },
+                { "ref": "qwerty.semicolon", "weight": 1 },
+                { "ref": "qwerty.lang" },
+                { "ref": "qwerty.space", "weight": 3 },
+                { "ref": "qwerty.comma", "weight": 1 },
+                { "ref": "qwerty.period", "weight": 1 },
+                { "ref": "qwerty.enter" }
               ]
             }
-          ]
-        }
-      ]
-    },
-    "英符": {
-      "sections": [
-        {
-          "type": "rows",
-          "rows": [
-            {
-              "keys": [
-                { "tap": { "type": "text", "text": "@", "label": "@" } },
-                { "tap": { "type": "text", "text": "%", "label": "%" } },
-                { "tap": { "type": "text", "text": "^", "label": "^" } },
-                { "tap": { "type": "text", "text": "&", "label": "&" } },
-                { "tap": { "type": "text", "text": "+", "label": "+" } },
-                { "tap": { "type": "text", "text": "-", "label": "-" } },
-                { "tap": { "type": "text", "text": "×", "label": "×" } },
-                { "tap": { "type": "text", "text": "÷", "label": "÷" } }
-              ]
-            },
-            {
-              "keys": [
-                { "tap": { "type": "text", "text": "#", "label": "#" } },
-                { "tap": { "type": "text", "text": ":", "label": ":" } },
-                { "tap": { "type": "text", "text": ";", "label": ";" } },
-                { "tap": { "type": "text", "text": "\"", "label": "\"" } },
-                { "tap": { "type": "text", "text": "'", "label": "'" } },
-                { "tap": { "type": "text", "text": "·", "label": "·" } },
-                { "tap": { "type": "text", "text": "~", "label": "~" } },
-                { "tap": { "type": "text", "text": "…", "label": "…" } }
-              ]
-            },
-            {
-              "keys": [
-                { "tap": { "type": "text", "text": "\\", "label": "\\" } },
-                { "tap": { "type": "text", "text": "|", "label": "|" } },
-                { "tap": { "type": "text", "text": "/", "label": "/" } },
-                { "tap": { "type": "text", "text": "_", "label": "_" } },
-                { "tap": { "type": "text", "text": ">", "label": ">" } },
-                { "tap": { "type": "text", "text": "<", "label": "<" } },
-                { "tap": { "type": "text", "text": "$", "label": "$" } },
-                { "tap": { "type": "text", "text": "=", "label": "=" } }
-              ]
-            },
-            {
-              "keys": [
-                { "tap": { "type": "text", "text": "[", "label": "[" } },
-                { "tap": { "type": "text", "text": "]", "label": "]" } },
-                { "tap": { "type": "text", "text": "{ ", "label": "{ " } },
-                { "tap": { "type": "text", "text": " }", "label": " }" } },
-                { "tap": { "type": "text", "text": "(", "label": "(" } },
-                { "tap": { "type": "text", "text": ")", "label": ")" } },
-                { "tap": { "type": "text", "text": "*", "label": "*" } },
-                { "tap": { "type": "text", "text": "⁂", "label": "⁂" } }
-              ]
-            },
-            {
-              "keys": [
-                {
-                  "tap": { "type": "switch_layout", "layout": "default", "label": "⇦" },
-                  "colors": { "background": "#9EAD9F", "text": "#FF2F2B27", "hint": "#A82F2B27", "hintTop": "#A82F2B27", "hintBottom": "#A82F2B27", "hintLeft": "#A82F2B27", "hintRight": "#A82F2B27" },
-                  "weight": 1.3,
-                  "icon": "返回键"
-                },
-                {
-                  "tap": { "ref": "foxy.Spacer" },
-                  "weight": 0.2,
-                  "colors": {
-                    "text": "#00FFFFFF",
-                    "background": "#00FFFFFF",
-                    "border": "#00FFFFFF",
-                    "hint": "#00FFFFFF",
-                    "shadow": "#00FFFFFF",
-                    "pressed": "#00FFFFFF",
-                    "hintTop": "#00FFFFFF",
-                    "hintBottom": "#00FFFFFF",
-                    "hintLeft": "#00FFFFFF",
-                    "hintRight": "#00FFFFFF",
-                    "states": {
-                      "pressed": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" },
-                      "modifierLocked": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" },
-                      "modifierActive": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" }
-                    }
-                  }
-                },
-                { "tap": { "type": "text", "text": ", ", "label": ", " } },
-                { "tap": { "type": "text", "text": ".", "label": "." } },
-                { "tap": { "type": "text", "text": "?", "label": "?" } },
-                { "tap": { "type": "text", "text": "!", "label": "!" } },
-                { "tap": { "type": "switch_layout", "layout": "中符", "label": "☯" } },
-                {
-                  "tap": { "ref": "foxy.Spacer" },
-                  "weight": 0.2,
-                  "colors": {
-                    "text": "#00FFFFFF",
-                    "background": "#00FFFFFF",
-                    "border": "#00FFFFFF",
-                    "hint": "#00FFFFFF",
-                    "shadow": "#00FFFFFF",
-                    "pressed": "#00FFFFFF",
-                    "hintTop": "#00FFFFFF",
-                    "hintBottom": "#00FFFFFF",
-                    "hintLeft": "#00FFFFFF",
-                    "hintRight": "#00FFFFFF",
-                    "states": {
-                      "pressed": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" },
-                      "modifierLocked": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" },
-                      "modifierActive": { "background": "#00FFFFFF", "text": "#00FFFFFF", "shadow": "#00FFFFFF" }
-                    }
-                  }
-                },
-                {
-                  "tap": { "ref": "rime.BackSpace" },
-                  "colors": { "background": "#FFC9B9B0", "text": "#FF383430", "hint": "#A8383430", "hintTop": "#A8383430", "hintBottom": "#A8383430", "hintLeft": "#A8383430", "hintRight": "#A8383430" },
-                  "weight": 1.3,
-                  "icon": "退格键"
-                }
-              ]
-            }  
           ]
         }
       ]
@@ -1001,36 +697,36 @@
             {
               "height": 1.0625,
               "keys": [
-                { "ref": "rime.q", "override": { "label": "Q", "swipe": { "up": { "ref": "rime.grave" } }, "longPress": { "popupKey": "q" } } },
-                { "ref": "rime.w", "override": { "label": "W E", "swipe": { "up": { "ref": "rime.ApostropheShift" } }, "longPress": { "popupKey": "w" } } },
-                { "ref": "rime.r", "override": { "label": "R T", "swipe": { "up": { "ref": "rime.KP_Add" } }, "longPress": { "popupKey": "r" } } },
-                { "ref": "rime.y", "override": { "label": "Y", "swipe": { "up": { "ref": "rime.minus" } }, "longPress": { "popupKey": "y" } } },
-                { "ref": "rime.u", "override": { "label": "U", "swipe": { "up": { "ref": "rime.bracketleft" } }, "longPress": { "popupKey": "u" } } },
-                { "ref": "rime.i", "override": { "label": "I O", "swipe": { "up": { "ref": "rime.bracketright" } }, "longPress": { "popupKey": "i" } } },
-                { "ref": "rime.p", "override": { "label": "P", "swipe": { "up": { "ref": "rime.backslash" } }, "longPress": { "popupKey": "p" } } }
+                { "ref": "rime.q", "label": "Q", "swipe": { "up": { "ref": "rime.grave" } }, "longPress": { "popupKey": "q" } },
+                { "ref": "rime.w", "label": "W E", "swipe": { "up": { "ref": "rime.ApostropheShift" } }, "longPress": { "popupKey": "w" } },
+                { "ref": "rime.r", "label": "R T", "swipe": { "up": { "ref": "rime.KP_Add" } }, "longPress": { "popupKey": "r" } },
+                { "ref": "rime.y", "label": "Y", "swipe": { "up": { "ref": "rime.minus" } }, "longPress": { "popupKey": "y" } },
+                { "ref": "rime.u", "label": "U", "swipe": { "up": { "ref": "rime.bracketleft" } }, "longPress": { "popupKey": "u" } },
+                { "ref": "rime.i", "label": "I O", "swipe": { "up": { "ref": "rime.bracketright" } }, "longPress": { "popupKey": "i" } },
+                { "ref": "rime.p", "label": "P", "swipe": { "up": { "ref": "rime.backslash" } }, "longPress": { "popupKey": "p" } }
               ]
             },
             {
               "height": 1.0625,
               "width": 0.9,
               "keys": [
-                { "ref": "rime.a", "override": { "label": "A", "swipe": { "up": { "ref": "rime.at" } }, "longPress": { "popupKey": "a" } } },
-                { "ref": "rime.s", "override": { "label": "S D", "swipe": { "up": { "ref": "rime.asterisk" } }, "longPress": { "popupKey": "s" } } },
-                { "ref": "rime.f", "override": { "label": "F G", "swipe": { "up": { "ref": "rime.KP_Equal" } }, "longPress": { "popupKey": "f" } } },
-                { "ref": "rime.h", "override": { "label": "H", "swipe": { "up": { "ref": "rime.percent" } }, "longPress": { "popupKey": "h" } } },
-                { "ref": "rime.j", "override": { "label": "J K", "swipe": { "up": { "ref": "rime.parenleft" } }, "longPress": { "popupKey": "j" } } },
-                { "ref": "rime.l", "override": { "label": "L", "swipe": { "up": { "ref": "rime.parenright" } }, "longPress": { "popupKey": "l" } } }
+                { "ref": "rime.a", "label": "A", "swipe": { "up": { "ref": "rime.at" } }, "longPress": { "popupKey": "a" } },
+                { "ref": "rime.s", "label": "S D", "swipe": { "up": { "ref": "rime.asterisk" } }, "longPress": { "popupKey": "s" } },
+                { "ref": "rime.f", "label": "F G", "swipe": { "up": { "ref": "rime.KP_Equal" } }, "longPress": { "popupKey": "f" } },
+                { "ref": "rime.h", "label": "H", "swipe": { "up": { "ref": "rime.percent" } }, "longPress": { "popupKey": "h" } },
+                { "ref": "rime.j", "label": "J K", "swipe": { "up": { "ref": "rime.parenleft" } }, "longPress": { "popupKey": "j" } },
+                { "ref": "rime.l", "label": "L", "swipe": { "up": { "ref": "rime.parenright" } }, "longPress": { "popupKey": "l" } }
               ]
             },
             {
               "height": 1.0625,
               "keys": [
                 { "ref": "qwerty.shift" },
-                { "ref": "rime.z", "weight": 1.4, "override": { "label": "Z", "swipe": { "up": { "ref": "foxy.SelectAll", "label": "全选" } }, "longPress": { "popupKey": "z" } } },
-                { "ref": "rime.x", "weight": 1.4, "override": { "label": "X C", "swipe": { "up": { "ref": "foxy.Copy", "label": "复制" } }, "longPress": { "popupKey": "x" } } },
-                { "ref": "rime.v", "weight": 1.4, "override": { "label": "V", "swipe": { "up": { "ref": "foxy.Paste", "label": "粘贴" } }, "longPress": { "popupKey": "v" } } },
-                { "ref": "rime.b", "weight": 1.4, "override": { "label": "B N", "swipe": { "up": { "ref": "foxy.Cut", "label": "剪切" } }, "longPress": { "popupKey": "b" } } },
-                { "ref": "rime.m", "weight": 1.4, "override": { "label": "M", "swipe": { "up": { "ref": "rime.slash", "label": " / " } }, "longPress": { "popupKey": "m" } } },
+                { "ref": "rime.z", "weight": 1.4, "label": "Z", "swipe": { "up": { "ref": "foxy.SelectAll", "label": "全选" } }, "longPress": { "popupKey": "z" } },
+                { "ref": "rime.x", "weight": 1.4, "label": "X C", "swipe": { "up": { "ref": "foxy.Copy", "label": "复制" } }, "longPress": { "popupKey": "x" } },
+                { "ref": "rime.v", "weight": 1.4, "label": "V", "swipe": { "up": { "ref": "foxy.Paste", "label": "粘贴" } }, "longPress": { "popupKey": "v" } },
+                { "ref": "rime.b", "weight": 1.4, "label": "B N", "swipe": { "up": { "ref": "foxy.Cut", "label": "剪切" } }, "longPress": { "popupKey": "b" } },
+                { "ref": "rime.m", "weight": 1.4, "label": "M", "swipe": { "up": { "ref": "rime.slash", "label": " / " } }, "longPress": { "popupKey": "m" } },
                 { "ref": "qwerty.backspace", "weight": 1.5 }
               ]
             },
