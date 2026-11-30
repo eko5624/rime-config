@@ -97,6 +97,7 @@ function wanxiang.is_pro_scheme(env)
     local schema_id = env.engine.schema.schema_id
     return schema_id == "wanxiang_zrm"
         or schema_id == "wanxiang_zrm_18keys"
+        or schema_id == "wanxiang_zrm_duo"
         or schema_id == "wanxiang_pinyin"
 end
 

@@ -2,7 +2,6 @@
   "type": "foxy.keyboard-layout",
   "author": "大同",
 
-  },
   "keys": {
     "num.1": {
       "ref": "rime.1",
@@ -291,7 +290,7 @@
     },
     "qwerty.space": {
       "ref": "rime.space",
-      "statusLabel": "schema_name",
+      "icon": "空格键",
       "keyType": "LETTER",
       "textSize": 16,
       "hintTextSize": 0,
@@ -615,35 +614,35 @@
           "rows": [
             {
               "keys": [
-                { "ref": "rime.q", "swipe": { "up": { "ref": "rime.1" }, "down": null } },
-                { "ref": "rime.w", "swipe": { "up": { "ref": "rime.2" }, "down": null } },
-                { "ref": "rime.e", "swipe": { "up": { "ref": "rime.3" }, "down": null } },
-                { "ref": "rime.t", "swipe": { "up": { "ref": "rime.4" }, "down": null } },
-                { "ref": "rime.i", "swipe": { "up": { "ref": "rime.5" }, "down": null } },
-                { "ref": "rime.o", "swipe": { "up": { "ref": "rime.6" }, "down": null } },
-                { "ref": "rime.p", "swipe": { "up": { "ref": "rime.7" }, "down": null } }
+                { "ref": "rime.q", "label": "Q", "swipe": { "up": { "ref": "rime.1" }, "down": null }, "longPress": { "ref": "rime.Q" } },
+                { "ref": "rime.w", "label": "W", "swipe": { "up": { "ref": "rime.2" }, "down": null }, "longPress": { "ref": "rime.W" } },
+                { "ref": "rime.e", "label": "E", "swipe": { "up": { "ref": "rime.3" }, "down": null }, "longPress": { "ref": "rime.E" } },
+                { "ref": "rime.t", "label": "T", "swipe": { "up": { "ref": "rime.4" }, "down": null }, "longPress": { "ref": "rime.T" } },
+                { "ref": "rime.i", "label": "I", "swipe": { "up": { "ref": "rime.5" }, "down": null }, "longPress": { "ref": "rime.I" } },
+                { "ref": "rime.o", "label": "O", "swipe": { "up": { "ref": "rime.6" }, "down": null }, "longPress": { "ref": "rime.O" } },
+                { "ref": "rime.p", "label": "P", "swipe": { "up": { "ref": "rime.7" }, "down": null }, "longPress": { "ref": "rime.P" } }
               ]
             },
             {
               "keys": [
-                { "ref": "rime.a", "swipe": { "up": { "ref": "foxy.SelectAll", "label": "全选" }, "down": { "label": "选行", "macro": "select_current_line" } } },
-                { "ref": "rime.s", "swipe": { "up": { "ref": "rime.at" }, "down": null } },
-                { "ref": "rime.r", "swipe": { "up": { "ref": "rime.8" }, "down": null } },
-                { "ref": "rime.y", "swipe": { "up": { "ref": "rime.9" }, "down": null } },
-                { "ref": "rime.u", "swipe": { "up": { "ref": "rime.0" }, "down": null } },
-                { "ref": "rime.k", "swipe": { "up": { "ref": "rime.colon", "label": "：" }, "down": null } },
-                { "ref": "rime.l", "swipe": { "up": { "ref": "rime.quotedbl", "label": "\"" }, "down": null }, "tap": { "type": "key", "key": "L" }, "longPress": null }
+                { "ref": "rime.a", "label": "A", "swipe": { "up": { "ref": "foxy.SelectAll", "label": "全选" }, "down": { "label": "选行", "macro": "select_current_line" } }, "longPress": { "ref": "rime.A" } },
+                { "ref": "rime.s", "label": "S", "swipe": { "up": { "ref": "rime.at" }, "down": null }, "longPress": { "ref": "rime.S" } },
+                { "ref": "rime.r", "label": "R", "swipe": { "up": { "ref": "rime.8" }, "down": null }, "longPress": { "ref": "rime.R" } },
+                { "ref": "rime.y", "label": "Y", "swipe": { "up": { "ref": "rime.9" }, "down": null }, "longPress": { "ref": "rime.Y" } },
+                { "ref": "rime.u", "label": "U", "label": "Q", "swipe": { "up": { "ref": "rime.0" }, "down": null }, "longPress": { "ref": "rime.U" } },
+                { "ref": "rime.k", "label": "K", "swipe": { "up": { "ref": "rime.colon", "label": "：" }, "down": null }, "longPress": { "ref": "rime.K" } },
+                { "ref": "rime.l", "label": "L", "swipe": { "up": { "ref": "rime.quotedbl", "label": "\"" }, "down": null }, "longPress": { "ref": "rime.L" } }
               ]
             },
             {
               "keys": [
-                { "ref": "rime.z", "swipe": { "up": { "label": "( )", "macro": "成对符号()" }, "down": null } },
-                { "ref": "rime.d", "swipe": { "up": { "label": "{ }", "macro": "成对符号{}" }, "down": null } },
-                { "ref": "rime.f", "swipe": { "up": { "ref": "rime.minus" }, "down": null } },
-                { "ref": "rime.g", "swipe": { "up": { "ref": "rime.asciitilde" }, "down": null } },
-                { "ref": "rime.h", "swipe": { "up": { "ref": "rime.backslash" }, "down": null } },
-                { "ref": "rime.j", "swipe": { "up": { "ref": "rime.slash" }, "down": null } },
-                { "ref": "rime.m", "swipe": { "up": { "ref": "rime.exclam" }, "down": null } }
+                { "ref": "rime.z", "label": "Z", "swipe": { "up": { "label": "( )", "macro": "成对符号()" }, "down": null }, "longPress": { "ref": "rime.Z" } },
+                { "ref": "rime.d", "label": "D", "swipe": { "up": { "label": "{ }", "macro": "成对符号{}" }, "down": null }, "longPress": { "ref": "rime.D" } },
+                { "ref": "rime.f", "label": "F", "swipe": { "up": { "ref": "rime.minus" }, "down": null }, "longPress": { "ref": "rime.F" } },
+                { "ref": "rime.g", "label": "G", "swipe": { "up": { "ref": "rime.asciitilde" }, "down": null }, "longPress": { "ref": "rime.G" } },
+                { "ref": "rime.h", "label": "H", "swipe": { "up": { "ref": "rime.backslash" }, "down": null }, "longPress": { "ref": "rime.H" } },
+                { "ref": "rime.j", "label": "J", "swipe": { "up": { "ref": "rime.slash" }, "down": null }, "longPress": { "ref": "rime.J" } },
+                { "ref": "rime.m", "label": "M", "swipe": { "up": { "ref": "rime.exclam" }, "down": null }, "longPress": { "ref": "rime.M" } }
               ]
             },
             {
@@ -657,11 +656,11 @@
                   "doubleTap": { "label": "⇪", "action": { "type": "modifier", "modifier": "SHIFT", "state": "LOCKED" } },
                   "variants": [ { "when": { "rime": { "composing": true } }, "label": " ↹ ", "icon": null, "modifier": null, "ref": "rime.Tab" } ]
                 },
-                { "ref": "rime.x", "swipe": { "up": { "ref": "foxy.Cut", "label": "剪切" }, "down": null } },
-                { "ref": "rime.c", "swipe": { "up": { "ref": "foxy.Copy", "label": "复制" }, "down": null } },
-                { "ref": "rime.v", "swipe": { "up": { "ref": "foxy.Paste", "label": "粘贴" }, "down": null } },
-                { "ref": "rime.b", "swipe": { "up": { "ref": "rime.semicolon", "label": ";" }, "down": null } },
-                { "ref": "rime.n", "swipe": { "up": { "label": "颜文字", "action": { "type": "switch_layout", "layout": "kaomoji" } }, "down": null } },
+                { "ref": "rime.x", "label": "X", "swipe": { "up": { "ref": "foxy.Cut", "label": "剪切" }, "down": null }, "longPress": { "ref": "rime.X" } },
+                { "ref": "rime.c", "label": "C", "swipe": { "up": { "ref": "foxy.Copy", "label": "复制" }, "down": null }, "longPress": { "ref": "rime.C" } },
+                { "ref": "rime.v", "label": "V", "swipe": { "up": { "ref": "foxy.Paste", "label": "粘贴" }, "down": null }, "longPress": { "ref": "rime.V" } },
+                { "ref": "rime.b", "label": "B", "swipe": { "up": { "ref": "rime.semicolon", "label": ";" }, "down": null }, "longPress": { "ref": "rime.B" } },
+                { "ref": "rime.n", "label": "N", "swipe": { "up": { "label": "颜文字", "action": { "type": "switch_layout", "layout": "kaomoji" } }, "down": null }, "longPress": { "ref": "rime.N" } },
                 {
                   "ref": "qwerty.backspace",
                   "weight": 1.0,
