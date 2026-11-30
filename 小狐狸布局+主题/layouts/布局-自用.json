@@ -671,7 +671,6 @@
                   "weight": 1.0,
                   "keyType": "FUNCTION",
                   "icon": "退格键",
-                  "swipe": { "up": { "label": "清空", "tap": { "macro": "clear_all" } }, "down": null },
                   "longPress": { "repeat": true, "action": { "type": "key", "key": "BACKSPACE" } },
                   "colors": { "background": "#C9B9B0", "text": "#FF383430", "hint": "#A8383430", "hintTop": "#A8383430", "hintBottom": "#A8383430", "hintLeft": "#A8383430", "hintRight": "#A8383430" }
                 }
