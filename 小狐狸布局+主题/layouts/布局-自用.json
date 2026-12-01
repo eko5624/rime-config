@@ -464,7 +464,7 @@
     "default": {
     "variants": [
         { "when": { "rime": { "option": "7columns", "value": true } }, "layout": "7columns" },
-        { "when": { "rime": { "option": "t9", "value": true } }, "layout": "t9" }
+        { "when": { "rime": { "option": "t9", "value": true } }, "layout": "wanxiang_t9" }
       ],
       "sections": [
         {
@@ -641,7 +641,7 @@
                 { "ref": "qwerty.g" },
                 { "ref": "qwerty.h", "override": { "swipe": { "down": { "macro": "select_current_line", "label": "选行" } } } },
                 { "ref": "qwerty.j", "override": { "swipe": { "down": { "ref": "rime.Home", "label": "行首" } } } },
-                { "ref": "qwerty.m", "override": { "swipe": { "down": { "ref": "rime.End", "label": "行尾" } } } },
+                { "ref": "qwerty.m", "override": { "swipe": { "down": { "ref": "rime.End", "label": "行尾" } } } }
               ]
             },
             {
@@ -959,7 +959,7 @@
         }
       ]
     },
-    "t9": {
+    "wanxiang_t9": {
       "variants": [
         { "when": { "rime": { "ascii_mode": true } }, "layout": "full_26" }
       ],
