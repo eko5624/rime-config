@@ -464,7 +464,6 @@
     "default": {
     "variants": [
         { "when": { "rime": { "option": "7columns", "value": true } }, "layout": "7columns" },
-        { "when": { "rime": { "option": "18keys", "value": true } }, "layout": "18keys" },
         { "when": { "rime": { "option": "t9", "value": true } }, "layout": "t9" }
       ],
       "sections": [
@@ -717,9 +716,9 @@
         }
       ]
     },
-    "18keys": {
+    "wanxiang_zrm_18keys": {
       "variants": [
-        { "when": { "rime": { "ascii_mode": true } }, "layout": "full_26" }
+        { "when": { "rime": { "ascii_mode": true } }, "layout": "default" }
       ],
       "sections": [
         {

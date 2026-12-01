@@ -28,9 +28,8 @@ switches:
   - name: emoji
     states: [ 💀, 😄 ]
     reset: 1
-  - options: [ default, 7columns, 18keys ]
-    states: [ ㉖键, ⑦列, ⑱键 ]
-    reset: 0  
+  - options: [ default, 7columns ]
+    states: [ ㉖键, ⑦列 ]
   - name: ascii_mode
     states: [ 中, 英 ]
     reset: 0
@@ -39,7 +38,7 @@ switches:
     reset: 0
   - options: [ raw_input, tone_display, full_pinyin ]  #开启后在输入编码的位置实时转换为带声调全拼或者不带声调全拼
     states: [ 原编码, 有声调, 无声调 ]
-    reset: 1
+    reset: 0
   - options: [ comment_off, tone_hint, toneless_hint ]  #开启后在候选的注释里面实时显示全拼声调
     states: [ 注释关, 有声调, 无声调 ]
     reset: 0
@@ -127,7 +126,7 @@ grammar:
 translator:
   dictionary: wanxiang_pro  # 挂载词库 wanxiang.dict.yaml
   #  packs: user                  #导入根目录下名称为user.dict.yaml的自定义固定词典
-  prism: wanxiang_zrm_duo      # 多方案共用一个词库时，为避免冲突，需要用 prism 指定一个名字。
+  #  prism: double_pinyin          # 多方案共用一个词库时，为避免冲突，需要用 prism 指定一个名字。
   enable_completion: true  # 启用候选词补全
   #  user_dict: zrm.userdb  # 用户词典的文件名称
   #  db_class: tabledb  #开启后就不会产生zrm.userdb这样的文件夹，会直接输出文本zrm.txt同时无法使用同步能力
@@ -238,7 +237,7 @@ s2tw:
   opencc_config: wanxiang_s2tw.json
   tips: none
   tags: [abc]
-  
+
 history:
   input: z
   size: 1
@@ -258,7 +257,7 @@ speller:
     __patch:
       - wanxiang_algebra:/pro/自然码  #拼音转双拼码
       - wanxiang_algebra:/pro/直接辅助  #辅助码部分
-      - wanxiang_algebra:/18jian
+      - wanxiang_algebra:/26jian
 
 # 标点符号
 # punctuator 下面有三个子项：
@@ -266,14 +265,9 @@ speller:
 #   half_shape 半角标点映射
 #   symbols    Rime 的预设配置是以 '/' 前缀开头输出一系列字符，自定义的 symbols_v.yaml 修改成了 'v' 开头。
 punctuator:
-  full_shape:
-    __include: default:/punctuator/full_shape  # 从 default.yaml 导入配置
-  half_shape:
-    __include: default:/punctuator/half_shape  # 从 default.yaml 导入配置
-  digit_separators:
-    __include: default:/punctuator/digit_separators # 从 default.yaml 导入配置
-  symbols:
-    __include: wanxiang_symbols:/symbols/symbols            # 从 wanxiang_symbols 导入配置
+  digit_separators: ":,."  #数字分隔符
+  __include: wanxiang_symbols:/symbol_table  # 从 symbols.yaml 导入配置
+  __patch: wanxiang_symbols:/symbols
 
 key_binder:
   import_preset: default
@@ -318,6 +312,12 @@ super_comment:  # 超级注释模块，子项配置 true 开启，false 关闭
     abbrev: ""
     predict: ""
     fallback: "~"
+
+# 按需提交
+partial_commit:
+  control_digits: true  # Ctrl+数字上屏前N字
+  first_key: "["         # 以词定字：首字
+  last_key: "]"          # 以词定字：末字
 
 super_processor:
   even_code_non_greedy: true  # 偶数编码逐字选词时非贪婪消耗，仅万象 Pro 生效
