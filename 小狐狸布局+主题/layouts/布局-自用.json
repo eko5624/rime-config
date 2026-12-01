@@ -612,35 +612,35 @@
           "rows": [
             {
               "keys": [
-                { "ref": "qwerty.q" },
-                { "ref": "qwerty.w", "override": { "swipe": { "down": { "ref": "rime.1", "label": "1" } } } },
-                { "ref": "qwerty.e", "override": { "swipe": { "down": { "ref": "rime.2", "label": "2" } } } },
-                { "ref": "qwerty.t", "override": { "swipe": { "down": { "ref": "rime.3", "label": "3" } } } },
-                { "ref": "qwerty.i", "override": { "swipe": { "down": { "ref": "rime.4", "label": "4" } } } },
-                { "ref": "qwerty.o", "override": { "swipe": { "down": { "ref": "rime.5", "label": "5" } } } },
-                { "ref": "qwerty.p" }
+                { "ref": "qwerty.q", "override": { "label": "q" } },
+                { "ref": "qwerty.w", "override": { "label": "w", "swipe": { "down": { "ref": "rime.1", "label": "1" } } } },
+                { "ref": "qwerty.e", "override": { "label": "e", "swipe": { "down": { "ref": "rime.2", "label": "2" } } } },
+                { "ref": "qwerty.t", "override": { "label": "t", "swipe": { "down": { "ref": "rime.3", "label": "3" } } } },
+                { "ref": "qwerty.i", "override": { "label": "i", "swipe": { "down": { "ref": "rime.4", "label": "4" } } } },
+                { "ref": "qwerty.o", "override": { "label": "o", "swipe": { "down": { "ref": "rime.5", "label": "5" } } } },
+                { "ref": "qwerty.p", "override": { "label": "p" } }
               ]
             },
             {
               "keys": [
-                { "ref": "qwerty.a" },
-                { "ref": "qwerty.s", "override": { "swipe": { "down": { "ref": "rime.6", "label": "6" } } } },
-                { "ref": "qwerty.r", "override": { "swipe": { "down": { "ref": "rime.7", "label": "7" } } } },
-                { "ref": "qwerty.y", "override": { "swipe": { "down": { "ref": "rime.8", "label": "8" } } } },
-                { "ref": "qwerty.u", "override": { "swipe": { "down": { "ref": "rime.9", "label": "9" } } } },
-                { "ref": "qwerty.k", "override": { "swipe": { "down": { "ref": "rime.0", "label": "0" } } } },
-                { "ref": "qwerty.l", "override": { "swipe": { "down": null } } }
+                { "ref": "qwerty.a", "override": { "label": "a" } },
+                { "ref": "qwerty.s", "override": { "label": "s", "swipe": { "down": { "ref": "rime.6", "label": "6" } } } },
+                { "ref": "qwerty.r", "override": { "label": "r", "swipe": { "down": { "ref": "rime.7", "label": "7" } } } },
+                { "ref": "qwerty.y", "override": { "label": "y", "swipe": { "down": { "ref": "rime.8", "label": "8" } } } },
+                { "ref": "qwerty.u", "override": { "label": "u", "swipe": { "down": { "ref": "rime.9", "label": "9" } } } },
+                { "ref": "qwerty.k", "override": { "label": "k", "swipe": { "down": { "ref": "rime.0", "label": "0" } } } },
+                { "ref": "qwerty.l", "override": { "label": "l", "swipe": { "down": null } } }
               ]
             },
             {
               "keys": [
-                { "ref": "qwerty.z" },
-                { "ref": "qwerty.d" },
-                { "ref": "qwerty.f" },
-                { "ref": "qwerty.g" },
-                { "ref": "qwerty.h", "override": { "swipe": { "down": { "macro": "select_current_line", "label": "选行" } } } },
-                { "ref": "qwerty.j", "override": { "swipe": { "down": { "ref": "rime.Home", "label": "行首" } } } },
-                { "ref": "qwerty.m", "override": { "swipe": { "down": { "ref": "rime.End", "label": "行尾" } } } }
+                { "ref": "qwerty.z", "override": { "label": "z" } },
+                { "ref": "qwerty.d", "override": { "label": "d" } },
+                { "ref": "qwerty.f", "override": { "label": "f" } },
+                { "ref": "qwerty.g", "override": { "label": "g" } },
+                { "ref": "qwerty.h", "override": { "label": "h", "swipe": { "down": { "macro": "select_current_line", "label": "选行" } } } },
+                { "ref": "qwerty.j", "override": { "label": "j", "swipe": { "down": { "ref": "rime.Home", "label": "行首" } } } },
+                { "ref": "qwerty.m", "override": { "label": "m", "swipe": { "down": { "ref": "rime.End", "label": "行尾" } } } }
               ]
             },
             {
@@ -658,11 +658,11 @@
                     "hintRight": "#A8383430"
                   }
                 },
-                { "ref": "qwerty.x" },
-                { "ref": "qwerty.c" },
-                { "ref": "qwerty.v" },
-                { "ref": "qwerty.b" },
-                { "ref": "qwerty.n" },
+                { "ref": "qwerty.x", "override": { "label": "x" } },
+                { "ref": "qwerty.c", "override": { "label": "c" } },
+                { "ref": "qwerty.v", "override": { "label": "v" } },
+                { "ref": "qwerty.b", "override": { "label": "b" } },
+                { "ref": "qwerty.n", "override": { "label": "n" } },
                 {
                   "ref": "qwerty.backspace",
                   "weight": 1.0,
