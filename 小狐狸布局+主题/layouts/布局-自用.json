@@ -647,24 +647,70 @@
             },
             {
               "keys": [
-                { "ref": "qwerty.shift", "weight": 1.0 },
+                {
+                  "ref": "qwerty.shift",
+                  "weight": 1.0,
+                  "colors": {
+                    "background": "#B8AEA5",
+                    "text": "#FF383430",
+                    "hint": "#A8383430",
+                    "hintTop": "#A8383430",
+                    "hintBottom": "#A8383430",
+                    "hintLeft": "#A8383430",
+                    "hintRight": "#A8383430"
+                  }
+                },
                 { "ref": "qwerty.x" },
                 { "ref": "qwerty.c" },
                 { "ref": "qwerty.v" },
                 { "ref": "qwerty.b" },
                 { "ref": "qwerty.n" },
-                { "ref": "qwerty.backspace", "weight": 1.0 }
+                {
+                  "ref": "qwerty.backspace",
+                  "weight": 1.0,
+                  "colors": {
+                    "background": "#C9B9B0",
+                    "text": "#FF383430",
+                    "hint": "#A8383430",
+                    "hintTop": "#A8383430",
+                    "hintBottom": "#A8383430",
+                    "hintLeft": "#A8383430",
+                    "hintRight": "#A8383430"
+                  }
+                }
               ]
             },
             {  
               "keys": [
-                { "ref": "qwerty.layout" },
+                {
+                  "ref": "qwerty.layout",
+                  "colors": {
+                    "background": "#9EAD9F",
+                    "text": "#FF2F2B27",
+                    "hint": "#A82F2B27",
+                    "hintTop": "#A82F2B27",
+                    "hintBottom": "#A82F2B27",
+                    "hintLeft": "#A82F2B27",
+                    "hintRight": "#A82F2B27"
+                  }
+                },
                 { "ref": "qwerty.semicolon", "weight": 1 },
                 { "ref": "qwerty.lang" },
                 { "ref": "qwerty.space", "weight": 3 },
                 { "ref": "qwerty.comma", "weight": 1 },
                 { "ref": "qwerty.period", "weight": 1 },
-                { "ref": "qwerty.enter" }
+                {
+                  "ref": "qwerty.enter",
+                  "colors": {
+                    "background": "#BEB4A4",
+                    "text": "#FF383430",
+                    "hint": "#A8383430",
+                    "hintTop": "#A8383430",
+                    "hintBottom": "#A8383430",
+                    "hintLeft": "#A8383430",
+                    "hintRight": "#A8383430"
+                  }
+                }
               ]
             }
           ]
