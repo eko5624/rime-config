@@ -267,8 +267,8 @@
     "qwerty.backspace.up": { "label": "清空", "tap": { "macro": "clear_all" } },
     "qwerty.backspace": {
       "ref": "rime.BackSpace",
+      "weight": 1.5,
       "keyType": "FUNCTION",
-      "label": "",
       "icon": "custom.backspace",
       "swipe": { "up": { "ref": "qwerty.backspace.up" } },
       "longPress": { "repeat": true, "action": { "type": "key", "key": "BACKSPACE" } }
@@ -525,7 +525,7 @@
                 { "ref": "qwerty.b" },
                 { "ref": "qwerty.n" },
                 { "ref": "qwerty.m" },
-                { "ref": "qwerty.backspace", "weight": 1.5 }
+                { "ref": "qwerty.backspace" }
               ]
             },
             {
@@ -647,7 +647,6 @@
               "keys": [
                 {
                   "ref": "qwerty.shift",
-                  "weight": 1.0,
                   "colors": {
                     "background": "#B8AEA5",
                     "text": "#FF383430",
@@ -658,14 +657,13 @@
                     "hintRight": "#A8383430"
                   }
                 },
-                { "ref": "qwerty.x", "override": { "label": "x" } },
-                { "ref": "qwerty.c", "override": { "label": "c" } },
-                { "ref": "qwerty.v", "override": { "label": "v" } },
-                { "ref": "qwerty.b", "override": { "label": "b" } },
-                { "ref": "qwerty.n", "override": { "label": "n" } },
+                { "ref": "qwerty.x", "weight": 1.4, "override": { "label": "x" } },
+                { "ref": "qwerty.c", "weight": 1.4, "override": { "label": "c" } },
+                { "ref": "qwerty.v", "weight": 1.4, "override": { "label": "v" } },
+                { "ref": "qwerty.b", "weight": 1.4, "override": { "label": "b" } },
+                { "ref": "qwerty.n", "weight": 1.4, "override": { "label": "n" } },
                 {
                   "ref": "qwerty.backspace",
-                  "weight": 1.0,
                   "colors": {
                     "background": "#C9B9B0",
                     "text": "#FF383430",
