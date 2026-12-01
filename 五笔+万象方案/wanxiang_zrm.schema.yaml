@@ -28,6 +28,8 @@ switches:
   - name: emoji
     states: [ 💀, 😄 ]
     reset: 1
+  - options: [ default, 7columns ]
+    states: [ ㉖键, ⑦列 ]
   - name: ascii_mode
     states: [ 中, 英 ]
     reset: 0
