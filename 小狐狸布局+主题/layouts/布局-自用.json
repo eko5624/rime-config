@@ -631,7 +631,7 @@
                 { "ref": "qwerty.y", "override": { "swipe": { "down": { "ref": "rime.8", "label": "8" } } } },
                 { "ref": "qwerty.u", "override": { "swipe": { "down": { "ref": "rime.9", "label": "9" } } } },
                 { "ref": "qwerty.k", "override": { "swipe": { "down": { "ref": "rime.0", "label": "0" } } } },
-                { "ref": "qwerty.l" }
+                { "ref": "qwerty.l", "override": { "swipe": { "down": null } } }
               ]
             },
             {
