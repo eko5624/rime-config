@@ -769,7 +769,7 @@
                 { "ref": "rime.v", "weight": 1.4, "label": "V", "swipe": { "up": { "ref": "foxy.Paste", "label": "粘贴" } }, "longPress": { "popupKey": "v" } },
                 { "ref": "rime.b", "weight": 1.4, "label": "B N", "swipe": { "up": { "ref": "foxy.Cut", "label": "剪切" } }, "longPress": { "popupKey": "b" } },
                 { "ref": "rime.m", "weight": 1.4, "label": "M", "swipe": { "up": { "ref": "rime.slash", "label": " / " } }, "longPress": { "popupKey": "m" } },
-                { "ref": "qwerty.backspace", "weight": 1.5 }
+                { "ref": "qwerty.backspace" }
               ]
             },
             {
@@ -937,7 +937,7 @@
                 { "ref": "qwerty.b" },
                 { "ref": "qwerty.n" },
                 { "ref": "qwerty.m" },
-                { "ref": "qwerty.backspace", "weight": 1.5 }
+                { "ref": "qwerty.backspace" }
               ]
             },
             {
