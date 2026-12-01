@@ -14,9 +14,6 @@ switches:
   - name: emoji
     states: [ 💀, 😄 ]
     reset: 1
-  - options: [ t9, default ]
-    states: [ ⑨键, ㉖键 ]
-    reset: 0
   - name: ascii_mode
     states: [ 中, 英 ]
     reset: 0

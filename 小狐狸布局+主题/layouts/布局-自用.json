@@ -463,8 +463,7 @@
   "layouts": {
     "default": {
     "variants": [
-        { "when": { "rime": { "option": "7columns", "value": true } }, "layout": "7columns" },
-        { "when": { "rime": { "option": "t9", "value": true } }, "layout": "wanxiang_t9" }
+        { "when": { "rime": { "option": "7columns", "value": true } }, "layout": "7columns" }
       ],
       "sections": [
         {
