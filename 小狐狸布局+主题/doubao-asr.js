@@ -1,4 +1,5 @@
 const ENDPOINT = "wss://openspeech.bytedance.com/api/v3/sauc/bigmodel_async";
+const DEFAULT_STRIP_CHARACTERS = ".,!?;:，。！？；：、…⋯~～";
 const TRANSLATION_SERVICE_ID = "text.translate";
 const TRANSLATION_SERVICE_VERSION = 1;
 const TRANSLATION_TARGETS = ["Chinese", "English", "Japanese", "Korean", "French", "German", "Spanish"];
@@ -16,6 +17,9 @@ const STRINGS = {
     model20Concurrent: "Big Model 2.0 · concurrency",
     itn: "Normalize numbers and dates",
     punctuation: "Add punctuation",
+    stripPunctuation: "Strip trailing punctuation",
+    stripCharacters: "Punctuation to strip",
+    stripCharactersDescription: "Characters removed from the end of each final result.",
     translate: "Translate final result",
     translationProvider: "Translation service provider",
     translationProviderDescription: "Select an installed plugin providing text.translate v1. A single provider is selected automatically.",
@@ -38,6 +42,9 @@ const STRINGS = {
     model20Concurrent: "大模型 2.0 · 并发版",
     itn: "规范化数字和日期",
     punctuation: "添加标点",
+    stripPunctuation: "去除末尾标点",
+    stripCharacters: "去除的标点字符",
+    stripCharactersDescription: "从每次最终结果的末尾移除这些字符。",
     translate: "翻译最终识别结果",
     translationProvider: "翻译服务提供方",
     translationProviderDescription: "选择已安装且提供 text.translate v1 的插件；只有一个提供方时会自动选择。",
@@ -60,6 +67,9 @@ const STRINGS = {
     model20Concurrent: "大模型 2.0 · 併發版",
     itn: "正規化數字和日期",
     punctuation: "加入標點",
+    stripPunctuation: "去除結尾標點",
+    stripCharacters: "去除的標點字元",
+    stripCharactersDescription: "從每次最終結果的結尾移除這些字元。",
     translate: "翻譯最終辨識結果",
     translationProvider: "翻譯服務提供者",
     translationProviderDescription: "選擇已安裝且提供 text.translate v1 的外掛；只有一個提供者時會自動選擇。",
@@ -96,6 +106,7 @@ function newSessionState() {
   return {
     ending: false,
     lastPartial: "",
+    stripChars: DEFAULT_STRIP_CHARACTERS,
     finalUtterances: new Map(),
     translationEnabled: false,
     translationProvider: "",
@@ -160,7 +171,7 @@ async function translateFinal(text) {
 foxy.plugin.register({
   id: "doubao-asr",
   name: stringsFor(foxy.locale).name,
-  version: "1.2.0",
+  version: "1.3.0",
   hosts: ["openspeech.bytedance.com"],
   features: [{type: "voice.asr", id: "doubao-asr", label: stringsFor(foxy.locale).name, sampleRate: 16000}],
   configure(ui, locale) {
@@ -175,10 +186,16 @@ foxy.plugin.register({
     ui.text("endpoint", t.endpoint, ENDPOINT, {description: t.endpointDescription});
     ui.switch("enableItn", t.itn, true);
     ui.switch("enablePunctuation", t.punctuation, true);
+    ui.switch("stripPunctuation", t.stripPunctuation, true);
+    ui.text("stripCharacters", t.stripCharacters, DEFAULT_STRIP_CHARACTERS, {
+      visibleWhen: {key: "stripPunctuation", value: "true"},
+      description: t.stripCharactersDescription
+    });
     configureTranslation(ui, t);
   },
   async start(context) {
     state = newSessionState();
+    state.stripChars = String(context.stripPunctuation) === "false" ? "" : String(context.stripCharacters ?? DEFAULT_STRIP_CHARACTERS);
     state.translationEnabled = context.translationEnabled === "true";
     state.translationFallback = context.translationFallback !== "false";
     const preferredTarget = setting(context, "translationTarget");
@@ -315,7 +332,10 @@ async function transcriptAction(payload, isLast) {
   }
   if (transcript) state.lastPartial = transcript;
   if (isLast && state.ending) {
-    const finalText = transcript || state.lastPartial;
+    let finalText = transcript || state.lastPartial;
+    let end = finalText.length;
+    while (end > 0 && state.stripChars.includes(finalText[end - 1])) end--;
+    finalText = finalText.slice(0, end);
     return finalText ? translateFinal(finalText) : {ended: true};
   }
   return transcript ? {partial: transcript} : {};
