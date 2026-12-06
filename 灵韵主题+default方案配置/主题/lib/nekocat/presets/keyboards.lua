@@ -12,6 +12,7 @@ local tk = {
   number                = kb_number,
   settings              = safe_require("nekocat.layouts.special.settings"),
   wubi86                = kb47,
+  wubi86_7columns       = safe_require("nekocat.layouts.base.7columns"),
   wanxiang_zrm          = kb47,
   wanxiang_zrm_18keys   = safe_require("nekocat.layouts.base.37keys"),
   wanxiang_pinyin       = kb47,

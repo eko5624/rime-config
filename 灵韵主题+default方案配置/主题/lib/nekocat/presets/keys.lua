@@ -82,6 +82,7 @@ local pk = {
   KeyboardT9Number   = { label = "ic@numeric", send = "Eisu_toggle", select = "t9_number" },             -- T9 用数字
   Keyboardzrm        = { label = "\u{F842}", send = "Eisu_toggle", select = "wanxiang_zrm" },            -- 自然码布局
   Keyboardzrm18keys  = { label = "\u{F844}", send = "Eisu_toggle", select = "wanxiang_zrm_18keys" },     -- 自然码 18 键
+  Keyboard7columns   = { label = "\u{F842}", send = "Eisu_toggle", select = "wubi86_7columns" },         -- 五笔 7 列布局
 
   -- 方案切换
   SchemaEnglish      = { label = "\u{F840}", command = "set_schema", option = "wanxiang_english" },      -- 万象英文
