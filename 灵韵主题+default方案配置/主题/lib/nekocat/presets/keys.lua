@@ -1,13 +1,15 @@
-local function calc_func(name, label)
-  local lbl = label or name
-  if #lbl < 5 then lbl = lbl .. string.rep(" ", 5 - #lbl) end
-  return { popup_label = lbl, text = name .. "(){Left}" }
-end
-
 -- ========================================================================
 -- 预设按键 (PresetKey)
 -- 按键行为定义，键盘布局中引用键名
 -- ========================================================================
+
+--- 生成计算器数学函数按键
+---@param name string  函数名，同时作为 label / popup_label
+---@param expr? string 实际表达式名，缺省与 name 相同（如 deg2rad）
+---@return PresetKey
+local function calc_func(name, expr)
+return { label = name, popup_label = name, text = (expr or name) .. "(){Left}" }
+end
 
 ---@type { [string]: PresetKey }
 local pk = {
@@ -110,20 +112,7 @@ local pk = {
   CandDown           = { label = "ic@pan-down", send = "Control+plus" }, -- 魔然下移选中的 pin 候选
   Calculator         = { label = "ic@calculator-variant", actions = { "KeyboardCalculator", "=" } }, -- 计算器
   CommitPreedit      = { label = "ic@marker", send = "Control+Return" }, -- 上屏 Preedit
-  SelectCandOne      = { label = "〡", send = "1" }, -- 选择第一个候选
-  SelectCandTwo      = { label = "〢", send = "2" }, -- 选择第二个候选
-  SelectCandThree    = { label = "〣", send = "3" }, -- 选择第三个候选
-  SelectCandFour     = { label = "〤", send = "4" }, -- 选择第四个候选
-  SelectCandFive     = { label = "〥", send = "5" }, -- 选择第五个候选
-  SelectCandSix      = { label = { { text = "〦", align = "left" } }, send = "6" }, -- 选择第六个候选
-  SelectCandSeven    = { label = { { text = "〧", align = "left" } }, send = "7" }, -- 选择第七个候选
-  SelectCandEight    = { label = { { text = "〨", align = "left" } }, send = "8" }, -- 选择第八个候选
-  SelectCandNine     = { label = { { text = "〩", align = "left" } }, send = "9" }, -- 选择第九个候选
-  SelectToneOne      = { label = "\u{F821}", send = "6" }, -- 音调一声
-  SelectToneTwo      = { label = "\u{F822}", send = "7" }, -- 音调二声
-  SelectToneThree    = { label = "\u{F823}", send = "8" }, -- 音调三声
-  SelectToneFour     = { label = "\u{F824}", send = "9" }, -- 音调四声
-  SelectToneNull     = { label = "\u{F825}", send = "0" }, -- 音调无声
+  VariantReplace     = { label = "ic@swap-vertical-circle-outline", send = "Shift+v" },              -- IDS 异体字替换
   Semicolon          = { label = "ic@numeric-2-box-outline", send = ";" }, -- 分号用于次选
 
   -- 计算器函数
@@ -138,41 +127,63 @@ local pk = {
   Bracket            = { label = "[ ]", actions = { "BracketCommit", "Left" } }, -- 中括号
   Formula            = { label = "算式", actions = { "End", "space" } }, -- 输出算式
 
-  -- ==== 基础数学 ====
-  Sin                = calc_func("sin"),   -- 正弦
-  Cos                = calc_func("cos"),   -- 余弦
-  Tan                = calc_func("tan"),   -- 正切
-  Asin               = calc_func("asin"),  -- 反正弦
-  Acos               = calc_func("acos"),  -- 反余弦
-  Atan               = calc_func("atan"),  -- 反正切
-  Atan2              = calc_func("atan2"), -- 点(x,y)角度
-  Deg                = calc_func("deg"),   -- 弧度→角度
-  Rad                = calc_func("rad"),   -- 角度→弧度
-  Exp                = calc_func("exp"),   -- e^x
-  Ldexp              = calc_func("ldexp"), -- x·2^y
-  Log                = calc_func("log"),   -- 对数(底x)
-  Loge               = calc_func("loge"),  -- 自然对数
-  Sqrt               = calc_func("sqrt"),  -- 平方根
-  Nroot              = calc_func("nroot"), -- 开n次方
-  Ceil               = calc_func("ceil"),  -- 向上取整
-  Floor              = calc_func("floor"), -- 向下取整
-
-  -- ==== 组合与数论 ====
-  Fact               = calc_func("fact"), -- 阶乘
-  Mod                = calc_func("mod"),  -- 取余
-
-  -- ==== 数列 ====
-  Arithsum           = calc_func("arith_sum", "aris"), -- 等差数列前n项和
-  Geosum             = calc_func("geo_sum", "geos"),   -- 等比数列前n项和
-
-  -- ==== 统计 ====
-  Avg                = calc_func("avg"), -- 平均数
-  Var                = calc_func("var"), -- 方差
-
-  -- ==== 工具 ====
-  Rand               = calc_func("rand"), -- 随机数
-  Base               = calc_func("base"), -- 进制转换
-  Unit               = calc_func("unit")  -- 单位换算
+  -- ==== 数学函数 ====
+  Avg                = calc_func("avg"),            -- 平均值
+  Ncdf               = calc_func("ncdf"),           -- 正态累积分布
+  Sum                = calc_func("sum"),            -- 求和
+  Mul                = calc_func("mul"),            -- 乘积
+  Sqrt               = calc_func("sqrt"),           -- 平方根
+  Hypot              = calc_func("hypot"),          -- 直角三角形斜边
+  Mod                = calc_func("mod"),            -- 取模
+  Exp                = calc_func("exp"),            -- 指数
+  Expm1              = calc_func("expm1"),          -- exp(x) - 1
+  Erf                = calc_func("erf"),            -- 误差函数
+  Erfc               = calc_func("erfc"),           -- 互补误差函数
+  Pow                = calc_func("pow"),            -- 幂函数
+  Sin                = calc_func("sin"),            -- 正弦
+  Cos                = calc_func("cos"),            -- 余弦
+  Tan                = calc_func("tan"),            -- 正切
+  Asin               = calc_func("asin"),           -- 反正弦
+  Acos               = calc_func("acos"),           -- 反余弦
+  Atan               = calc_func("atan"),           -- 反正切
+  Atan2              = calc_func("atan2"),          -- 反正切（两参数）
+  Log                = calc_func("log"),            -- 自然对数
+  Logn               = calc_func("logn"),           -- 以 n 为底的对数
+  D2R                = calc_func("d2r", "deg2rad"), -- 角度转弧度
+  R2D                = calc_func("r2d", "rad2deg"), -- 弧度转角度
+  Ceil               = calc_func("ceil"),           -- 向上取整
+  Floor              = calc_func("floor"),          -- 向下取整
+  Shl                = calc_func("shl"),            -- 左移
+  Shr                = calc_func("shr")             -- 右移
 }
 
-return pk
+-- 选择候选：〡～〩
+local cand_names = {
+  "One", "Two", "Three", "Four", "Five",
+  "Six", "Seven", "Eight", "Nine", "Zero"
+}
+local cand_labels = { "〡", "〢", "〣", "〤", "〥", "〦", "〧", "〨", "〩", "〸" }
+for i, name in ipairs(cand_names) do
+  pk["SelectCand" .. name] = {
+    label = { { text = cand_labels[i], align = "left" } },
+    send = tostring(i)
+  }
+  end
+
+  -- 声调：一声～四声 + 无声
+  local tones = {
+    { "One",   "\u{F821}", "6" },
+    { "Two",   "\u{F822}", "7" },
+    { "Three", "\u{F823}", "8" },
+    { "Four",  "\u{F824}", "9" },
+    { "Null",  "\u{F825}", "0" }
+  }
+  for _, tone in ipairs(tones) do
+    local name, label, send = tone[1], tone[2], tone[3]
+    pk["SelectTone" .. name] = {
+      label = { { text = label, align = "left" } },
+      send = send
+    }
+    end
+
+    return pk

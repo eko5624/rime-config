@@ -1458,8 +1458,8 @@
 ---@field vertical_gap?             integer        # 键垂直间距（0 = 使用全局值）
 ---@field round_corner?             number         # 圆角半径（-1 = 使用全局值）
 ---@field key_border?               integer        # 按键边框（-1 = 使用全局值）
----@field key_shadow_radius?        number          # 按键阴影模糊半径（-1=使用键盘/全局值）
----@field key_shadow_direction?     string[]        # 按键阴影方向（nil=使用键盘/全局值）
+---@field key_shadow_radius?        number         # 按键阴影模糊半径（-1=使用键盘/全局值）
+---@field key_shadow_direction?     string[]       # 按键阴影方向（nil=使用键盘/全局值）
 ---@field ascii_mode?               boolean        # 是否为英文输入模式（默认 true）
 ---@field reset_ascii_mode?         boolean        # 是否在激活时重置英文模式
 ---@field label_transform?          LabelTransform # 标签转换（NONE / UPPERCASE）
@@ -1467,6 +1467,7 @@
 ---@field ascii_keyboard?           string         # 英文模式下关联的键盘 ID
 ---@field landscape_keyboard?       string         # 横屏时切换的键盘 ID
 ---@field landscape_split_percent?  integer        # 横屏分割百分比
+---@field sound_theme?              string         # 绑定到该键盘布局的按键音效主题名称（空 = 使用用户设置）
 ---@field key_text_offset_x?        number         # 按键文字 X 偏移
 ---@field key_text_offset_y?        number         # 按键文字 Y 偏移
 ---@field key_symbol_offset_x?      number         # 符号 X 偏移
@@ -1480,6 +1481,7 @@
 ---@field sidebar_mode?             boolean        # 是否启用侧栏模式（需配合 sidebar_layout）
 ---@field sidebar_layout?           SidebarLayout  # 侧栏布局（默认 "t9"）
 ---@field keyboard_padding_top?     integer        # 键盘顶部边距
+---@field sidebar_text_size?        number         # 侧栏字号（0 = 使用全局 fonts/sidebar_size）
 ---@field sidebar_width?            number         # 侧栏宽度比例（默认 0.15）
 ---@field sidebar_position?         string         # 侧栏位置（默认 "left"）
 ---@field sidebar_span_rows?        integer        # 侧栏跨越行数（默认 3）
@@ -1530,8 +1532,8 @@
 --- 模块搜索路径：themes/lib/ 及其所有子目录下的 ?.lua、?/init.lua。
 ---
 --- 用法：
----   local mocha = safe_require("colors.mocha")
----   local layout = safe_require("layouts.qwerty")
+---   local mocha = safe_require("nekocat.colors.mocha")
+---   local layout = safe_require("nekocat.layouts.base.47keys")
 ---@param modname string # 模块名
 ---@return any
 function safe_require(modname)

@@ -6,16 +6,16 @@ local gs = style {
   -- 键盘
   horizontal_gap = 2,                         -- [int] 键水平间距 (px)
   vertical_gap = 1,                           -- [int] 键盘行距 (px)
-  round_corner = 10,                          -- [float] 按键圆角半径
+  round_corner = 6,                           -- [float] 按键圆角半径
   content_padding = 4,                        -- [int] 裁切边距
   key_border = 1,                             -- [int] 按键边框宽度
   key_shadow_radius = 0,                      -- [float] 按键阴影半径
   key_shadow_direction = { "right", "down" }, -- [string] 按键阴影位置
 
   -- 键盘边距（竖屏）
-  keyboard_padding = 2,        -- [int] 左右与屏幕的距离离
+  keyboard_padding = 2,         -- [int] 左右与屏幕的距离离
   keyboard_padding_bottom = 10, -- [int] 底部距离（避免触发全面屏手势）
-  keyboard_padding_top = 0,    -- [int] 顶部距离
+  keyboard_padding_top = 0,     -- [int] 顶部距离
 
   -- 键盘边距（横屏）
   keyboard_padding_land = 40,       -- [int] 横屏左右距离

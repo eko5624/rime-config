@@ -1,32 +1,32 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- 思无邪系列配色方案
 -- 移植自 思无邪45键 Trime 主题 YAML
--- 国风·贰: 清 · 浮光掠影 (j7/j8)
+-- 时尚·壹:森 · 零度 (s1/s2)
 
-local IMG = "思无邪/国风·贰/清 · 浮光掠影/"
-local IMG_D = "思无邪/国风·贰/清 · 浮光掠影  •  深色/"
+local IMG = "思无邪/时尚·壹/森 · 零度/"
+local IMG_D = "思无邪/时尚·壹/森 · 零度  •  深色/"
 
-local fgly = {
+local sld = {
   --------------------------------------------------------------------------
-  -- j7: 清 · 浮光掠影 (亮色)
+  -- s1: 森 · 零度 (亮色)
   --------------------------------------------------------------------------
   ---@type SchemeColors
-  j7 = merge(safe_require("nekocat.colors.latte"), {
-    name                                   = "清 · 浮光掠影",
-    dark_scheme                            = "j8",
+  s1 = merge(safe_require("nekocat.colors.latte"), {
+    name                                   = "森 · 零度",
+    dark_scheme                            = "s2",
 
     -- 基础色
-    back_color                             = "#EAEAF3",
+    back_color                             = "#D1D2CF",
     keyboard_back_color                    = IMG .. "jp.9.png",
     candidate_background                   = IMG .. "ztl.9.png",
 
     -- 候选区
-    text_color                             = "#414B5C",
-    candidate_text_color                   = "#414B5C",
+    text_color                             = "#303336",
+    candidate_text_color                   = "#303336",
     hilited_candidate_back_color           = "0x00",
-    hilited_candidate_text_color           = "#BA4444",
+    hilited_candidate_text_color           = "#DC143C",
     hilited_text_color                     = "#FF1900",
-    hilited_comment_text_color             = "#BA4444",
+    hilited_comment_text_color             = "#DC143C",
     hilited_label_color                    = "#2E81FF",
     comment_text_color                     = "#FF1900",
     label_color                            = "#2E81FF",
@@ -34,19 +34,18 @@ local fgly = {
     -- 按键
     key_back_color                         = IMG .. "zj.9.png",
     hilited_key_back_color                 = IMG .. "zjh.9.png",
-    key_text_color                         = "#414B5C",
-    key_symbol_color                       = "#414B5C",
+    key_text_color                         = "#303336",
+    key_symbol_color                       = "#303336",
 
     -- Shift/功能键
     off_key_back_color                     = IMG .. "gn.9.png",
-    off_key_text_color                     = "#414B5C",
+    off_key_text_color                     = "#303336",
     hilited_off_key_back_color             = IMG .. "zjh.9.png",
-    on_key_text_color                      = "#BA4444",
+    on_key_text_color                      = "#AA5034",
 
     -- 弹出气泡
-    popup_back_color                       = "#EAEAF3",
-    hilited_popup_back_color               = "#BC4747",
-    hilited_popup_text_color               = "#DDDDDD",
+    popup_back_color                       = "#D1D2CF",
+    hilited_popup_back_color               = "#363B39",
 
     -- 剪贴板
     clipboard_entry_back_color             = IMG .. "zj.9.png",
@@ -59,11 +58,10 @@ local fgly = {
 
     -- 流体键盘
     liquid_keyboard_background             = IMG .. "zj.9.png",
-    liquid_keyboard_divider_color          = "#EAEAF3",
+    liquid_keyboard_divider_color          = "#D1D2CF",
 
     -- 独立按键配色
-    func_key_back_color                    = IMG .. "gnf.9.png",
-    g_key_back_color                       = IMG .. "g.9.png",
+    func_key_back_color                    = IMG .. "tg.9.png",
     comma_key_back_color                   = IMG .. "zj.9.png",
     comma_hilited_key_back_color           = IMG .. "zjh.9.png",
     period_key_back_color                  = IMG .. "zj.9.png",
@@ -72,30 +70,32 @@ local fgly = {
     clear_key_back_color                   = IMG .. "gn.9.png",
     lookup_key_back_color                  = IMG .. "gn.9.png",
     backspace_key_back_color               = IMG .. "tg.9.png",
-    backspace_key_text_color               = "#DDDDDD",
-    num_key_back_color                     = IMG .. "sz.9.png",
+    num_key_back_color                     = IMG .. "tg.9.png",
     space_key_back_color                   = IMG .. "kg.9.png",
     enter_key_back_color                   = IMG .. "hc.9.png",
-    enter_key_text_color                   = "#414B5C",
-    enter_key_symbol_color                 = "#414B5C",
-    kp5_key_back_color                     = IMG .. "5.9.png"
+    enter_key_text_color                   = "#CFD0CC",
+    enter_key_symbol_color                 = "#CFD0CC",
+    enter_hilited_key_text_color           = "#303336",
+    enter_hilited_key_symbol_color         = "#303336",
+    kp1_key_back_color                     = IMG .. "1.9.png",
+    kp1_hilited_key_back_color             = IMG .. "1h.9.png"
   }),
 
   --------------------------------------------------------------------------
-  -- j8: 清 · 浮光掠影  •  深色 (暗色)
+  -- s2: 森 · 零度  •  深色 (暗色)
   --------------------------------------------------------------------------
-  j8 = merge(safe_require("nekocat.colors.mocha"), {
-    name                                   = "清 · 浮光掠影  •  深色",
-    light_scheme                           = "j7",
+  s2 = merge(safe_require("nekocat.colors.mocha"), {
+    name                                   = "森 · 零度  •  深色",
+    light_scheme                           = "s1",
 
     -- 基础色
-    back_color                             = "#1B201C",
+    back_color                             = "#2D2F2E",
     keyboard_back_color                    = IMG_D .. "jp.9.png",
     candidate_background                   = IMG_D .. "ztl.9.png",
 
     -- 候选区
-    text_color                             = "#D9E6FA",
-    candidate_text_color                   = "#D9E6FA",
+    text_color                             = "#E9E9E9",
+    candidate_text_color                   = "#E9E9E9",
     hilited_candidate_back_color           = "0x00",
     hilited_candidate_text_color           = "#FF6666",
     hilited_text_color                     = "#FF6666",
@@ -107,18 +107,18 @@ local fgly = {
     -- 按键
     key_back_color                         = IMG_D .. "zj.9.png",
     hilited_key_back_color                 = IMG_D .. "zjh.9.png",
-    key_text_color                         = "#D6E4FB",
-    key_symbol_color                       = "#D6E4FB",
+    key_text_color                         = "#E9E9E9",
+    key_symbol_color                       = "#E9E9E9",
 
     -- Shift/功能键
     off_key_back_color                     = IMG_D .. "gn.9.png",
-    off_key_text_color                     = "#E8F2FF",
+    off_key_text_color                     = "#E9E9E9",
     hilited_off_key_back_color             = IMG_D .. "zjh.9.png",
-    on_key_text_color                      = "#E55C5C",
+    on_key_text_color                      = "#E57C5C",
 
     -- 弹出气泡
-    popup_back_color                       = "#1B201C",
-    hilited_popup_back_color               = "#BC4747",
+    popup_back_color                       = "#2D2F2E",
+    hilited_popup_back_color               = "#636460",
 
     -- 剪贴板
     clipboard_entry_back_color             = IMG_D .. "zj.9.png",
@@ -131,11 +131,10 @@ local fgly = {
 
     -- 流体键盘
     liquid_keyboard_background             = IMG_D .. "zj.9.png",
-    liquid_keyboard_divider_color          = "#1B201C",
+    liquid_keyboard_divider_color          = "#2D2F2E",
 
     -- 独立按键配色
-    func_key_back_color                    = IMG_D .. "gnf.9.png",
-    g_key_back_color                       = IMG_D .. "g.9.png",
+    func_key_back_color                    = IMG_D .. "tg.9.png",
     comma_key_back_color                   = IMG_D .. "zj.9.png",
     comma_hilited_key_back_color           = IMG_D .. "zjh.9.png",
     period_key_back_color                  = IMG_D .. "zj.9.png",
@@ -144,13 +143,14 @@ local fgly = {
     clear_key_back_color                   = IMG_D .. "gn.9.png",
     lookup_key_back_color                  = IMG_D .. "gn.9.png",
     backspace_key_back_color               = IMG_D .. "tg.9.png",
-    num_key_back_color                     = IMG_D .. "sz.9.png",
-    num_key_text_color                     = "#414B5C",
-    num_key_symbol_color                   = "#414B5C",
+    num_key_back_color                     = IMG_D .. "tg.9.png",
     space_key_back_color                   = IMG_D .. "kg.9.png",
     enter_key_back_color                   = IMG_D .. "hc.9.png",
-    kp5_key_back_color                     = IMG_D .. "5.9.png"
+    enter_key_text_color                   = "#CFD0CC",
+    enter_key_symbol_color                 = "#CFD0CC",
+    kp1_key_back_color                     = IMG_D .. "1.9.png",
+    kp1_hilited_key_back_color             = IMG_D .. "1h.9.png"
   })
 }
 
-return fgly
+return sld
