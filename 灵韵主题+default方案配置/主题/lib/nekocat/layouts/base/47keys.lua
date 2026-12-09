@@ -38,13 +38,13 @@ local keyboard = K.keyboard {
     row {
       keys = {
         K.shift { width = F.width.wide_func },
-        K.key("z", { click = "z", label_symbol = { { text = { " ", "ic@select-all" }, align = "justify" } }, popup = { "SelectAll", "Z" } }),
-        K.key("x", { click = "x", label_symbol = { { text = { " ", "ic@content-cut" }, align = "justify" } }, popup = { "Cut", "X" } }),
-        K.key("c", { click = "c", label_symbol = { { text = { " ", "ic@content-copy" }, align = "justify" } }, popup = { "Copy", "C" } }),
-        K.key("v", { click = "v", label_symbol = { { text = { " ", "ic@content-paste" }, align = "justify" } }, popup = { "Paste", "V", "VariantReplace" }, swipe_down = "WindowClipboard" }),
+        K.key("z", { click = "z", label_symbol = { { text = { " ", "ic@select-all" }, align = "justify" } }, swipe_up = "SelectAll", popup = { "SelectAll", "Z" } }),
+        K.key("x", { click = "x", label_symbol = { { text = { " ", "ic@content-cut" }, align = "justify" } }, swipe_up = "Cut", popup = { "Cut", "X" } }),
+        K.key("c", { click = "c", label_symbol = { { text = { " ", "ic@content-copy" }, align = "justify" } }, swipe_up = "Copy", popup = { "Copy", "C" } }),
+        K.key("v", { click = "v", label_symbol = { { text = { " ", "ic@content-paste" }, align = "justify" } }, swipe_up = "Paste", popup = { "Paste", "V", "VariantReplace" }, swipe_down = "WindowClipboard" }),
         K.key("b", { click = "b", label_symbol = { { text = { " ", "ic@ideogram-cjk" }, align = "justify" } }, popup = { "ZiTools", "B" } }),
-        K.key("n", { click = "n", label_symbol = { { text = { " ", "ic@page-first" }, align = "justify" } }, popup = { "Page_Up", "N" } }),
-        K.key("m", { click = "m", label_symbol = { { text = { " ", "ic@page-last" }, align = "justify" } }, popup = { "Page_Down", "M" } }),
+        K.key("n", { click = "n", label_symbol = { { text = { " ", "ic@page-first" }, align = "justify" } }, swipe_up = "Page_Up", popup = { "Page_Up", "N" } }),
+        K.key("m", { click = "m", label_symbol = { { text = { " ", "ic@page-last" }, align = "justify" } }, swipe_up = "Page_Down", popup = { "Page_Down", "M" } }),
         K.backspace { width = F.width.wide_func }
       }
     },
