@@ -19,7 +19,7 @@ local keyboard = K.keyboard {
         K.key("kp4", { click = "4" }),
         K.key("kp5", { click = "5" }),
         K.key("kp6", { click = "6" }),
-        K.key("func", { click = "Slash", long_click = "÷" })
+        K.key("func", { click = "/", long_click = "÷" })
       }
     },
     row {
@@ -34,9 +34,9 @@ local keyboard = K.keyboard {
     row {
       keys = {
         K.key("num", { ascii_label = { { text = "返回" } }, label = { { text = "返回" } }, click = "KeyboardDefault" }),
-        K.key("func", { click = "Space", label_symbol = { { text = "日期" } }, long_click = "N", key_text_size = F.size.func }),
+        K.key("func", { click = "Space", label_symbol = { { text = "日期" } }, swipe_up = "=", key_text_size = F.size.func }),
         K.key("kp0", { click = "0", long_click = "X" }),
-        K.key("func", { click = ".", label_symbol = { { text = "金额" } }, long_click = "S" }),
+        K.key("func", { click = ".", label_symbol = { { text = "金额" } }, swipe_up = "R" }),
         K.key("enter", { click = "Enter", key_text_size = F.size.func })
       }
     }
