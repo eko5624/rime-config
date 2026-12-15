@@ -2,7 +2,7 @@ local K = safe_require("nekocat.layouts._factory")
 local F = safe_require("nekocat.style.font_offset")
 
 local keyboard = K.keyboard {
-  name = "18 键布局",
+  name = "18键布局",
   rows = {
     safe_require("nekocat.layouts._number_row").number_row(),
     row {

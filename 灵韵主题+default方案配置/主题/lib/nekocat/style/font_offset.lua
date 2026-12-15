@@ -6,7 +6,7 @@ local M = {}
 ---@class KeyOffsets
 M.offset = {
   -- 键盘级
-  main_symbol_y   = 3,  -- 47keys / 35keys_nonum
+  main_symbol_y   = 3,  -- 26keys_num / 26keys_7x4
   calc_symbol_y   = -4, -- calculator 键盘
   calc_text_y     = 1,  -- calculator 键盘
   calc_pow_text_y = 7,  -- calculator 的 ^ 键
@@ -28,6 +28,7 @@ M.offset = {
   switch_text_y   = 1,
 
   -- 助记布局
+  auxhint_text_x  = 1,
   auxhint_text_y  = -1,
   auxhint_hint_y  = -2,
   lssp_symbol_y   = -1,

@@ -46,14 +46,16 @@
    或图片文件路径（如 "background.png"）。
 
  目录结构：
-   themes/
-   ├── catppuccin.lua       (内建主题示例)
-   ├── lib/                 (可递归搜索的 Lua 模块)
-   ├── fonts/               (自定义字体)
-   ├── backgrounds/         (背景图片)
-   └── build/               (缓存 JSON 输出)
-   doc/
-   └── theme-dsl.lua        (本文件——类型补全)
+  files/
+  ├── themes/
+  │   ├── catppuccin.lua   (内建主题示例)
+  │   ├── lib/             (可递归搜索的 Lua 模块)
+  │   ├── backgrounds/     (背景图片)
+  │   └── build/           (缓存 JSON 输出)
+  ├── fonts/               (主题与文本编辑器共用的自定义字体)
+  └── logs/                (崩溃与部署日志)
+  doc/
+  └── theme-dsl.lua        (本文件——类型补全)
 
  参考：
    模型代码：app/src/main/java/com/osfans/trime/data/theme/model/
@@ -1111,7 +1113,6 @@
 
 --- 字体样式
 ---@class FontStyle
----@field font_list?               string[]              # 全局字体文件列表（有序回退，所有文本共用）
 ---@field key_size?                number                # 按键标签字号（默认 15）
 ---@field key_long_size?           number                # 长按键字号（默认 15）
 ---@field label_size?              number                # 副标签字号（默认 0）
@@ -1533,7 +1534,7 @@
 ---
 --- 用法：
 ---   local mocha = safe_require("nekocat.colors.mocha")
----   local layout = safe_require("nekocat.layouts.base.47keys")
+---   local layout = safe_require("nekocat.layouts.base.26keys_num")
 ---@param modname string # 模块名
 ---@return any
 function safe_require(modname)
