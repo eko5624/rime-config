@@ -98,7 +98,8 @@
         "background": "#FF1A73E9",
         "pressed": "#FF0E4081",
         "hint": "#B3FFFFFF",
-        "hintUp": "#FFFFFFFF"
+        "hintUp": "#FFFFFFFF",
+        "hintDown": "#FFFFFFFF"
       }
     }
   }
