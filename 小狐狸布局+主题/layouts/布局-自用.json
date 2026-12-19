@@ -839,22 +839,42 @@
             { "column": 1, "row": 0, "ref": "rime.KP_1" },
             { "column": 2, "row": 0, "ref": "rime.KP_2" },
             { "column": 3, "row": 0, "ref": "rime.KP_3" },
-            { "column": 4, "row": 0, "ref": "rime.KP_Divide", "keyType": "FUNCTION" },
+            { "column": 4, "row": 0, "ref": "rime.KP_Multiply", "keyType": "FUNCTION" },           
             { "column": 0, "row": 1, "ref": "rime.KP_Subtract", "keyType": "FUNCTION" },
             { "column": 1, "row": 1, "ref": "rime.KP_4" },
             { "column": 2, "row": 1, "ref": "rime.KP_5" },
             { "column": 3, "row": 1, "ref": "rime.KP_6" },
-            { "column": 4, "row": 1, "ref": "rime.equal" },
-            { "column": 0, "row": 2, "ref": "rime.KP_Multiply", "keyType": "FUNCTION" },
+            { "column": 4, "row": 1, "ref": "rime.KP_Divide", "keyType": "FUNCTION" },
+            { "column": 0, "row": 2, "tap": { "macro": "成对符号()", "label": "( )" } },
             { "column": 1, "row": 2, "ref": "rime.KP_7" },
             { "column": 2, "row": 2, "ref": "rime.KP_8" },
             { "column": 3, "row": 2, "ref": "rime.KP_9" },
             { "column": 4, "row": 2, "ref": "rime.BackSpace", "override": { "swipe": null, "keyType": "FUNCTION", "longPress": { "repeat": true, "action": { "type": "key", "key": "BACKSPACE" } } } },
             { "column": 0, "row": 3, "ref": "foxy.LayoutDefault" },
-            { "column": 1, "row": 3, "ref": "rime.space", "label": "␣", "keyType": "FUNCTION" },
+            { "column": 1, "row": 3, "tap": { "type": "text", "text": "x", "label": "x" } },
             { "column": 2, "row": 3, "ref": "rime.KP_0" },
             { "column": 3, "row": 3, "ref": "rime.KP_Decimal", "keyType": "FUNCTION" },
-            { "column": 4, "row": 3, "ref": "foxy.KP_Enter" }
+            { 
+              "column": 4,
+              "row": 3,
+              "ref": "foxy.KP_Enter",
+              "swipe": {
+                "up": {
+                  "label": "计算",
+                  "actions": [
+                    { "type": "app", "command": "select_all", "popup": false },
+                    { "type": "app", "command": "js.xingzhi_calculator", "popup": false, "label": "计算" }
+                  ]
+                },
+                "down": {
+                  "label": "算式",
+                  "actions": [
+                    { "type": "app", "command": "select_all", "popup": false },
+                    { "type": "app","command": "js.xingzhi_calculator_expr", "popup": false, "label": "算式" }
+                  ]
+                }
+              }
+            }
           ]
         }
       ]
