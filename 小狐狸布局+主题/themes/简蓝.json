@@ -49,7 +49,8 @@
         "pressed": "#FF0E4081",
         "shadow": "#FF1459B5",
         "hint": "#B3FFFFFF",
-        "hintUp": "#FFFFFFFF"
+        "hintUp": "#FFFFFFFF",
+        "hintDown": "#FFFFFFFF"
       }
     }
   },
