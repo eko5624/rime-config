@@ -29,25 +29,37 @@
       "meta": [ "SHIFT" ] }
   },  
   "macros": {
-    "成对符号()": [
+    "成对()": [
       { "ref": "rime.parenleft" },
       { "ref": "rime.parenright" },
       { "ref": "rime.Left" }
     ],
-    "成对符号[]": [
+    "成对[]": [
       { "ref": "rime.bracketleft" },
       { "ref": "rime.bracketright" },
       { "ref": "rime.Left" }
     ],
-    "成对符号{}": [
+    "成对{}": [
       { "ref": "rime.braceleft" },
       { "ref": "rime.braceright" },
       { "ref": "rime.Left" }
     ],
-    "成对符号《》": [
+    "成对《》": [
       { "ref": "rime.less" },
       { "ref": "rime.greater" },
       { "ref": "rime.Left" }
+    ],
+    "英符()": [
+      { "type": "text", "text": "()" },
+      { "type": "key", "key": "LEFT" }
+    ],
+    "计算": [
+      { "type": "app", "command": "select_all", "popup": false },
+      { "type": "app", "command": "js.xingzhi_calculator", "popup": false }
+    ],
+    "算式": [
+      { "type": "app", "command": "select_all", "popup": false },
+      { "type": "app", "command": "js.xingzhi_calculator_expr", "popup": false }
     ],
     "clear_all": [
       { "action": "select_all" },
