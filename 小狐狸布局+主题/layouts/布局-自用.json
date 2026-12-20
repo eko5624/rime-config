@@ -851,7 +851,7 @@
             { "column": 3, "row": 2, "ref": "rime.KP_9" },
             { "column": 4, "row": 2, "ref": "qwerty.backspace" },
             { "column": 0, "row": 3, "ref": "foxy.LayoutDefault" },
-            { "column": 1, "row": 3, "tap": { "type": "text", "text": "x", "label": "x" } },
+            { "column": 1, "row": 3, "ref": "rime.equal" },
             { "column": 2, "row": 3, "ref": "rime.KP_0" },
             { "column": 3, "row": 3, "ref": "rime.KP_Decimal", "keyType": "FUNCTION" },
             { "column": 4, "row": 3, "ref": "foxy.KP_Enter", "swipe": { "up": { "label": "计算", "macro": "计算" }, "down": { "label": "算式", "macro": "算式" } } }
