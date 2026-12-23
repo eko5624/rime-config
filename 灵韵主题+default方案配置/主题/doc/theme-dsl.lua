@@ -27,7 +27,6 @@
    keyboard(t)         —— 声明键盘布局
    row(t)              —— 声明键盘行
    key(t)              —— 声明按键
-   preedit(t)          —— 声明预编辑区样式
    window(t)           —— 声明候选窗口样式
    sync_input(t)       —— 声明悬浮同步输入框样式
    toolbar(t)          —— 声明工具栏
@@ -388,19 +387,26 @@
 ---| '"HISTORY"'            # 历史面板
 ---| '"VAR_LENGTH"'         # 变长面板
 
+--- 自定义键位方案表
+---@class SidebarSchemeConfig
+---@field initials?           table<string, string> # 声母 -> 键，例如 { zh = "v", ch = "i", sh = "u" }
+---@field finals?             table<string, string> # 韵母 -> 键，例如 { a = "a", ai = "l", ang = "h" }
+---@field zero_initials?      table<string, string> # 零声母音节 -> 编码，例如 { a = "aa", ai = "ai" }
+---@field zero_initial_alts?  table<string, string> # 零声母可选别名编码
+
+--- 侧栏自定义布局表
+---@class SidebarLayoutConfig
+---@field keys?               string                     # 键位映射，格式同 key_xlit；省略或 "keyboard" 时从 key_xlit 派生
+---@field scheme?             string|SidebarSchemeConfig # "full"/"zrm"/"flypy" 或自定义键位表
+---@field segment_alias?      boolean                    # 是否允许数字 1 作为分词键别名（默认 false）
+
 --- 侧栏布局：键位数 + 拼音方案
 --- 全拼按键位将字母分组；双拼按 声母键 + 韵母键 拆为两键
---- 键位映射见 doc/pinyin
 ---@alias SidebarLayout
----| '"t9"'                # 9 键 T9 布局（2=abc … 9=wxyz），全拼
----| '"14"'                # 14 键布局，全拼
----| '"18"'                # 18 键布局，全拼
----| '"t9_zrm"'            # 9 键 T9 布局，自然码双拼
----| '"t9_flypy"'          # 9 键 T9 布局，小鹤双拼
----| '"14_zrm"'            # 14 键布局，自然码双拼
----| '"14_flypy"'          # 14 键布局，小鹤双拼
----| '"18_zrm"'            # 18 键布局，自然码双拼
----| '"18_flypy"'          # 18 键布局，小鹤双拼
+---| '"keyboard"'          # 从当前键盘 key_xlit 派生键位，全拼
+---| '"keyboard_zrm"'      # 从当前键盘 key_xlit 派生键位，自然码双拼
+---| '"keyboard_flypy"'    # 从当前键盘 key_xlit 派生键位，小鹤双拼
+---| SidebarLayoutConfig   # 自定义键位与拼音方案
 
 -- ============================================================================
 -- 颜色方案 (ColorScheme)
@@ -1185,20 +1191,6 @@
 ---@field reset_ascii_mode_on_focus_change?   boolean         # 焦点变更时重置英文模式
 
 -- ============================================================================
--- 预编辑区 (Preedit)
--- ============================================================================
-
----@class PreeditForeground
----@field font_size? number # 预编辑区字号（默认 16）
-
---- 预编辑区样式（编码栏）
----@class Preedit
----@field horizontal_padding? integer           # 横向内边距（默认 8）
----@field top_end_radius?     number            # 上端圆角半径
----@field alpha?              number            # 透明度 0.0~1.0（默认 0.8）
----@field foreground?         PreeditForeground # 前景样式
-
--- ============================================================================
 -- 悬浮同步输入框 (SyncInput)
 -- ============================================================================
 
@@ -1448,6 +1440,30 @@
 ---@field split?  boolean   # 是否为分割行（landscape_split_percent 处分割）
 ---@field keys?   TextKey[] # 按键列表
 
+-- ============================================================================
+-- key_xlit 键位映射（TextKeyboard.key_xlit）
+-- ============================================================================
+--
+-- 格式为 `from>to`，两侧必须非空、长度相同，且只能包含一个 `>`：
+--
+--   from：逻辑字母序列（通常是 a-z）
+--   to  ：每个逻辑字母对应的物理键字符
+--
+-- `to` 中相同的物理键字符表示该键代表一组逻辑字母；Rime 会将物理键输入
+-- 展开为对应的逻辑字母，侧栏在 `sidebar_layout = "keyboard*"` 时也会复用
+-- 同一映射计算候选。
+--
+-- 例如 9 键 T9：
+--   key_xlit = "abcdefghijklmnopqrstuvwxyz>22233344455566677778889999"
+--
+-- 例如 14 键：
+--   key_xlit = "qwertyuiopasdfghjklzxcvbnm>qqeettuuooaaddggjjlzzccbbm"
+--
+-- 例如 18 键：
+--   key_xlit = "qwertyuiopasdfghjklzxcvbnm>qwwrryuiipassffhjjlzxxvbbm"
+--
+-- 空字符串表示普通 26 键布局。非空值格式非法时会作为主题配置错误处理。
+
 --- 键盘布局定义
 ---@class TextKeyboard
 ---@field name?                     string         # 键盘名称
@@ -1468,6 +1484,7 @@
 ---@field ascii_keyboard?           string         # 英文模式下关联的键盘 ID
 ---@field landscape_keyboard?       string         # 横屏时切换的键盘 ID
 ---@field landscape_split_percent?  integer        # 横屏分割百分比
+---@field key_xlit?                 string         # 键位映射公式（from>to），格式见上方说明；空 = 普通 26 键布局
 ---@field sound_theme?              string         # 绑定到该键盘布局的按键音效主题名称（空 = 使用用户设置）
 ---@field key_text_offset_x?        number         # 按键文字 X 偏移
 ---@field key_text_offset_y?        number         # 按键文字 Y 偏移
@@ -1480,7 +1497,7 @@
 ---@field import_preset?            string         # 导入预设键盘 ID
 ---@field navbar?                   boolean        # 是否显示导航栏
 ---@field sidebar_mode?             boolean        # 是否启用侧栏模式（需配合 sidebar_layout）
----@field sidebar_layout?           SidebarLayout  # 侧栏布局（默认 "t9"）
+---@field sidebar_layout?           SidebarLayout  # 侧栏布局（默认 "keyboard"）
 ---@field keyboard_padding_top?     integer        # 键盘顶部边距
 ---@field sidebar_text_size?        number         # 侧栏字号（0 = 使用全局 fonts/sidebar_size）
 ---@field sidebar_width?            number         # 侧栏宽度比例（默认 0.15）
@@ -1514,7 +1531,6 @@
 ---@field version               string                     # 版本号（默认 ""）
 ---@field author?               string                     # 作者（默认 ""）
 ---@field style                 GeneralStyle               # 全局样式
----@field preedit?              Preedit                    # 预编辑区样式（默认值见 Preedit）
 ---@field window?               Window                     # 候选窗口样式（默认值见 Window）
 ---@field sync_input?           SyncInput                  # 悬浮同步输入框样式（默认值见 SyncInput）
 ---@field tool_bar?             ToolBar                    # 工具栏样式（默认值见 ToolBar）
@@ -1575,13 +1591,6 @@ end
 ---@param t TextKey
 ---@return TextKey
 function key(t)
-  return t
-end
-
---- 声明预编辑区样式。
----@param t Preedit
----@return Preedit
-function preedit(t)
   return t
 end
 

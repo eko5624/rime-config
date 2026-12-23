@@ -2,7 +2,7 @@ local K = safe_require("nekocat.layouts._factory")
 local F = safe_require("nekocat.style.font_offset")
 
 local keyboard = K.keyboard {
-  name = "7 列布局",
+  name = "7列布局",
   key_symbol_offset_y = F.offset.main_symbol_y,
   rows = {
     row {
