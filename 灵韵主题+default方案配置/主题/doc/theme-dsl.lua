@@ -27,8 +27,6 @@
    keyboard(t)         —— 声明键盘布局
    row(t)              —— 声明键盘行
    key(t)              —— 声明按键
-   window(t)           —— 声明候选窗口样式
-   sync_input(t)       —— 声明悬浮同步输入框样式
    toolbar(t)          —— 声明工具栏
    btn(t)              —— 声明工具栏按钮
    bg(t)               —— 声明按钮背景
@@ -1154,11 +1152,6 @@
 ---@field key_shadow_radius?                  number          # 按键阴影模糊半径（0=无阴影）
 ---@field key_shadow_direction?               string[]        # 按键阴影方向（"left"/"up"/"right"/"down" 组合，如 {"down","right"}）
 ---@field key_border?                         integer         # 按键边框宽度
----@field keyboard_padding?                   integer         # 键盘左右边距 (px)
----@field keyboard_padding_bottom?            integer         # 键盘底部边距（避免触发全面屏手势）
----@field keyboard_padding_top?               integer         # 键盘顶部边距
----@field keyboard_padding_land?              integer         # 横屏键盘左右边距
----@field keyboard_padding_land_bottom?       integer         # 横屏键盘底部边距
 ---@field key_text_offset_x?                  number          # 按键文字 X 偏移
 ---@field key_text_offset_y?                  number          # 按键文字 Y 偏移
 ---@field key_symbol_offset_x?                number          # 符号 X 偏移
@@ -1189,44 +1182,6 @@
 ---@field auto_caps?                          boolean         # 自动句首大写
 ---@field background_folder?                  string          # 背景图存放子目录（默认 "backgrounds"）
 ---@field reset_ascii_mode_on_focus_change?   boolean         # 焦点变更时重置英文模式
-
--- ============================================================================
--- 悬浮同步输入框 (SyncInput)
--- ============================================================================
-
---- 悬浮键盘上方的同步输入框样式。
---- 所有字段均为可选；未设置时沿用对应默认值。
----@class SyncInput
----@field font_size?          number  # 字号（未设置时沿用 preedit.foreground.font_size）
----@field alpha?              number  # 背景透明度 0.0~1.0（未设置时沿用 preedit.alpha）
----@field corner_radius?      number  # 圆角 dp（未设置时 8）
----@field horizontal_padding? integer # 左右内边距 dp（未设置时沿用 preedit.horizontal_padding）
----@field vertical_padding?   integer # 上下内边距 dp（未设置时 6）
----@field max_height?         integer # 最大高度 dp（未设置时约 3 行；<=0 视为未设置）
-
--- ============================================================================
--- 候选窗口/悬浮窗 (Window)
--- ============================================================================
-
----@class WindowPadding
----@field vertical?          integer           # 垂直内边距
----@field horizontal?        integer           # 水平内边距
-
----@class WindowForeground
----@field label_font_size?   number            # 序号字号（默认 20）
----@field text_font_size?    number            # 候选文字字号（默认 20）
----@field comment_font_size? number            # 注释字号（默认 20）
-
---- 候选窗口 / 悬浮窗样式
----@class Window
----@field insets?            WindowPadding     # 窗口内边距（默认 vertical=4, horizontal=4）
----@field item_padding?      WindowPadding     # 候选项内边距（默认 vertical=2, horizontal=4）
----@field min_width?         integer           # 最小宽度
----@field corner_radius?     number            # 窗口圆角
----@field border?            integer           # 边框宽度
----@field shadow?            number            # 阴影半径
----@field alpha?             number            # 透明度 0.0~1.0（默认 1.0）
----@field foreground?        WindowForeground  # 前景样式
 
 -- ============================================================================
 -- 工具栏 (ToolBar)
@@ -1531,8 +1486,6 @@
 ---@field version               string                     # 版本号（默认 ""）
 ---@field author?               string                     # 作者（默认 ""）
 ---@field style                 GeneralStyle               # 全局样式
----@field window?               Window                     # 候选窗口样式（默认值见 Window）
----@field sync_input?           SyncInput                  # 悬浮同步输入框样式（默认值见 SyncInput）
 ---@field tool_bar?             ToolBar                    # 工具栏样式（默认值见 ToolBar）
 ---@field candidates_tool?      CandidatesTool             # 候选工具栏（nil = 隐藏）
 ---@field liquid_keyboard?      LiquidKeyboard             # 液态键盘（默认值见 LiquidKeyboard）
@@ -1591,20 +1544,6 @@ end
 ---@param t TextKey
 ---@return TextKey
 function key(t)
-  return t
-end
-
---- 声明悬浮同步输入框样式。
----@param t SyncInput
----@return SyncInput
-function sync_input(t)
-  return t
-end
-
---- 声明候选窗口样式。
----@param t Window
----@return Window
-function window(t)
   return t
 end
 
