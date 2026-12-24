@@ -11,7 +11,7 @@ local tk = {
   editor                = safe_require("nekocat.layouts.special.editor"),
   number                = kb_number,
   settings              = safe_require("nekocat.layouts.special.settings"),
-  wubi86                = safe_require("nekocat.layouts.base.7columns"),
+  wubi86                = kb26,
   wanxiang_zrm          = merge(kb26, keyboard { name = "万象·自然码" }),
   wanxiang_zrm_18keys   = safe_require("nekocat.layouts.base.18keys_num"),
   wanxiang_pinyin       = merge(kb26, keyboard { name = "万象·全拼" }),
