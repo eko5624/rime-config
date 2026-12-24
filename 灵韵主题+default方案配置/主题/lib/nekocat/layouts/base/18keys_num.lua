@@ -32,11 +32,11 @@ local keyboard = K.keyboard {
     row {
       keys = {
         K.shift { width = F.width.wide_func },
-        K.key("x", { label = { { text = " Z " } }, click = "z", label_symbol = { { text = { "{", "ic@select-all" }, align = "justify" } }, swipe_up = "{", popup = { "SelectAll", "Z", "z" } }),
-        K.key("c", { label = { { text = "X C" } }, click = "x", label_symbol = { { text = { "_", "ic@content-copy" }, align = "justify" } }, swipe_up = "_", popup = { "Copy", "X", "C", "x", "c" } }),
-        K.key("v", { label = { { text = " V " } }, click = "v", label_symbol = { { text = { "}", "ic@content-paste" }, align = "justify" } }, swipe_up = "}", popup = { "Paste", "V", "v", "VariantReplace" }, swipe_down = "WindowClipboard" }),
-        K.key("b", { label = { { text = "B N" } }, click = "b", label_symbol = { { text = { "|", "ic@content-cut" }, align = "justify" } }, swipe_up = "|", popup = { "Cut", "B", "N", "b", "n" } }),
-        K.key("n", { label = { { text = " M " } }, click = "m", label_symbol = { { text = { "~", "ic@ideogram-cjk" }, align = "justify" } }, swipe_up = "~", popup = { "ZiTools", "M", "m" } }),
+        K.key("x", { label = { { text = " Z " } }, click = "z", label_symbol = { { text = "ic@select-all" } }, swipe_up = "SelectAll", popup = { "Z", "z" } }),
+        K.key("c", { label = { { text = "X C" } }, click = "x", label_symbol = { { text = "ic@content-copy" } }, swipe_up = "Copy", popup = { "X", "C", "x", "c" } }),
+        K.key("v", { label = { { text = " V " } }, click = "v", label_symbol = { { text = "ic@content-paste" } }, swipe_up = "Paste", popup = { "V", "v" }, swipe_down = "WindowClipboard" }),
+        K.key("b", { label = { { text = "B N" } }, click = "b", label_symbol = { { text = "ic@content-cut" } }, swipe_up = "Cut", popup = { "B", "N", "b", "n" } }),
+        K.key("n", { label = { { text = " M " } }, click = "m", label_symbol = { { text = "~" } }, swipe_up = "~", popup = { "M", "m" } }),
         K.backspace { width = F.width.wide_func }
       }
     },
