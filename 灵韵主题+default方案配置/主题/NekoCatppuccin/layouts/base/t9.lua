@@ -18,7 +18,7 @@ end
 local rows = {
   Kit.row({
     K.spacer(0.15),
-    digit_key("kp1", "'", "'", "分词", nil),
+    digit_key("kp1", "1", "'", "分词", nil),
     digit_key("kp2", "2", "#", "ABC", { "a", "b", "c", "A", "B", "C" }),
     digit_key("kp3", "3", "@", "DEF", { "d", "e", "f", "D", "E", "F" }),
     K.backspace { width = F.width.wide_func }

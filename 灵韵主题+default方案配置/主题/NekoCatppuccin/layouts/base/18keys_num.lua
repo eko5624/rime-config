@@ -27,16 +27,11 @@ local rows = {
   }),
   Kit.row({
     K.shift { width = F.width.wide_func },
-    Kit.letter("x",
-      { tap = "z", up = "SelectAll", label = " Z ", label_symbol = { { text = "ic@select-all" } }, popup = { "Z", "z" } }),
-    Kit.letter("c",
-      { tap = "x", up = "Copy", label = "X C", label_symbol = { { text = "ic@content-copy" } }, popup = { "X", "C", "x", "c" } }),
-    Kit.letter("v",
-    { tap = "v", up = "Paste", down = A.WindowClipboard, label = " V ", label_symbol = { { text = "ic@content-paste" } }, popup = { "V", "v", A.VariantReplace } }),
-    Kit.letter("b",
-      { tap = "b", up = "Cut", label = "B N", label_symbol = { { text = "ic@content-cut" } }, popup = { "B", "N", "b", "n" } }),
-    Kit.letter("n",
-      { tap = "m", up = "~", label = " M ", label_symbol = { { text = "~" } }, popup = { "M", "m" } }),
+    Kit.letter("x", { tap = "z", up = A.SelectAll, label = " Z ", label_symbol = { { text = "ic@select-all" } }, popup = { "Z", "z" } }),
+    Kit.letter("c", { tap = "x", up = A.Copy, label = "X C", label_symbol = { { text = "ic@content-copy" } }, popup = { "X", "C", "x", "c" } }),
+    Kit.letter("v", { tap = "v", up = A.Paste, down = A.WindowClipboard, label = " V ", label_symbol = { { text = "ic@content-paste" } }, popup = { "V", "v", A.VariantReplace } }),
+    Kit.letter("b", { tap = "b", up = A.Cut, label = "B N", label_symbol = { { text = "ic@content-cut" } }, popup = { "B", "N", "b", "n" } }),
+    Kit.letter("n", { tap = "m", up = "~", label = " M ", label_symbol = { { text = "~" } }, popup = { "M", "m" } }),
     K.backspace { width = F.width.wide_func }
   }),
   require("layouts.action_row")({})
