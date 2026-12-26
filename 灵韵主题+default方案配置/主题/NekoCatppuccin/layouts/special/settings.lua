@@ -28,16 +28,24 @@ end
 
 local rows = {
   setting_row({
-    { A.SchemeList, "方案" }, { A.ThemeList, "主题" }, { A.ColorList, "配色" },
-    { A.WindowMenu, "开关" }, { A.Settings, "设置" }
+    { A.SchemeList, "方案" },
+    { A.ThemeList, "主题" },
+    { A.ColorList, "配色" },
+    { A.WindowMenu, "开关" },
+    { A.Settings, "设置" }
   }),
   setting_row({
-    { A.Deploy, "部署" }, { A.Sync, "同步" }, { A.ThemeReload, "刷新" },
-    { A.Restart, "重启" }, { A.OpenLogcat, "日志" }
+    { A.Deploy, "部署" },
+    { A.Sync, "同步" },
+    { A.ThemeReload, "刷新" },
+    { A.Restart, "重启" },
+    { A.OpenLogcat, "日志" }
   }),
   setting_row({
-    { A.Schemawubi, "86五笔" }, { A.Schemazrm, "自然码" },
-    { A.Schemazrm18keys, "自然码18键" }, { A.Schema9keys, "万象九键" },
+    { A.Schemawubi, "86五笔" },
+    { A.Schemazrm, "自然码" },
+    { A.Schemazrm18keys, "自然码18键" },
+    { A.Schema9keys, "万象九键" },
     { A.Schemapinyin, "万象拼音" }
   })
 }

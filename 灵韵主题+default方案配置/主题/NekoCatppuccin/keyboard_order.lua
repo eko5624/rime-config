@@ -5,8 +5,6 @@
 return {
   "default",
   "english",
-  "wubi86",
-  "wanxiang_zrm",
   "wanxiang_zrm_18keys",
   "wanxiang_pinyin",
   "calculator",
