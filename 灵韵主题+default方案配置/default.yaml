@@ -22,6 +22,9 @@ switcher:
     - simplification
     - emoji
     - full_shape
+    - user_predict_off
+    - user_predict_reorder
+    - user_predict_post
     - extended_charset
   abbreviate_options: true # 折叠时是否缩写选项
   caption: "【 输入法设置 】"
