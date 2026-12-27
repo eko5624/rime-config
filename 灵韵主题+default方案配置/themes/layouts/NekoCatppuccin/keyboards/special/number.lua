@@ -38,11 +38,11 @@ local rows = {
     Kit.letter("num",
       { tap = A.KeyboardDefault, label = "返回", ascii_label = "返回" }),
     Kit.letter("func",
-      { tap = A.Space, long = "N", font = F.size.func, label_symbol = { { text = "日期" } } }),
+      { tap = A.Space, up = "=", font = F.size.func, label_symbol = { { text = "日期" } } }),
     Kit.letter("kp0",
       { tap = "0", long = "X" }),
     Kit.letter("func",
-      { tap = ".", long = "S", label_symbol = { { text = "金额" } } }),
+      { tap = ".", up = "R", label_symbol = { { text = "金额" } } }),
     Kit.letter(
       { tap = A.Enter, font = F.size.func })
   })

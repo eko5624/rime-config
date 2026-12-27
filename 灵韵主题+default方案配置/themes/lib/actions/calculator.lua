@@ -28,7 +28,7 @@ A.D2R = calc_func("d2r", "deg2rad")
 A.R2D = calc_func("r2d", "rad2deg")
 A.Calculator = action {
   label = "ic@calculator-variant",
-  sequence = { Keyboards.KeyboardCalculator, "V" }
+  sequence = { Keyboards.KeyboardCalculator, "=" }
 }
 
 return A

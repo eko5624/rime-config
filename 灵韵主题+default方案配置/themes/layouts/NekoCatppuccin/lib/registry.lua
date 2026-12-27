@@ -11,25 +11,12 @@ local BASE_LAYOUTS = {
   editor = "keyboards.special.editor",
   number = "keyboards.special.number",
   settings = "keyboards.special.settings",
-  wanxiang_pro = "keyboards.base.26keys_num",
-  wanflypy = "keyboards.hints.26keys_num_hint_flypy",
-  wanflypy_18keys = "keyboards.hints.18keys_num_hint_flypy",
-  wanflypy_14keys = "keyboards.hints.14keys_num_sidebar_hint_flypy",
-  wanflypy_9keys = "keyboards.base.t9_flypy",
-  wanflypy_26keys = "keyboards.hints.26keys_7x4_hint_flypy",
-  wanflypy_r14keys = "keyboards.hints.14keys_num_hint_flypy",
-  wanxiang_tiger = "keyboards.hints.26keys_num_hint_tiger",
-  wanxiang_l17keys = "keyboards.hints.17keys_num_hint",
+  wubi86 = "keyboards.base.7columns",
+  wanxiang_zrm = "keyboards.base.26keys_num",
+  wanxiang_zrm_18keys = "keyboards.base.18keys_num",
+  wanxiang_pinyin = "keyboards.base.26keys_num",
   wanxiang_t9 = "keyboards.base.t9",
-  wanxiang_t9_26 = "keyboards.base.t9_26",
-  triple_pinyin_lssp = "keyboards.lssp.hint",
-  wanlssp = "keyboards.lssp.dynamic_first"
-}
-
---- 生成式动态布局模块（每个模块导出若干 layout id）
-local GENERATED_LAYOUT_MODULES = {
-  "keyboards.lssp.dynamic_second",
-  "keyboards.lssp.dynamic_third"
+  wanxiang_t9_26 = "keyboards.base.t9_26"
 }
 
 local function build_layouts()
@@ -47,12 +34,6 @@ local function build_layouts()
     ascii_mode = true,
     rows = { [5] = { keys = { [6] = key { actions = { click = A.KeyboardDefault } } } } }
   })
-
-  for _, module in ipairs(GENERATED_LAYOUT_MODULES) do
-    for id, layout in pairs(require(module)) do
-      layouts[id] = layout
-    end
-  end
 
   return layouts
 end
