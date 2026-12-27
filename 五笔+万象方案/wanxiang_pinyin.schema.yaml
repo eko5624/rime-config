@@ -48,9 +48,8 @@ switches:
   - name: super_tips  # 超级提示，表情、翻译、车牌、符号等对应关系数据，并可实现句号上屏，不开启则默认，影响的是segment.prompt参数，归属：super_tips.lua
     states: [提示关, 提示开]
     reset: 1
-  - name: context_reorder
-    states: [上下文关, 上下文开]  # 上下文调频开关
-    reset: 1
+  - options: [user_predict_off, user_predict_reorder, user_predict_post]
+    states: [关闭预测, 上下文调频, 弹出预测]
   - name: full_shape
     states: [ 半, 全 ]
     reset: 0
@@ -61,7 +60,7 @@ switches:
 # 输入引擎
 engine:
   processors:
-    - lua_processor@*wanxiang.context_reorder*P  # 靠自己养的专属上下文调频工具
+    - lua_processor@*wanxiang.user_predict*P     # 上下文学习与预测开关
     - lua_processor@*wanxiang.super_processor    # KP小键盘、字母选词、符号快打、超强分词、重复限制、退格限制、声调回退、以词定字
     - lua_processor@*wanxiang.super_english*P    # 英文只能加空格捕获按键操作
     - lua_processor@*wanxiang.super_tips         # 超级提示模块：表情、简码、翻译、化学式、等等靠你想象
@@ -82,6 +81,7 @@ engine:
     - punct_segmentor
     - fallback_segmentor
   translators:
+    - lua_translator@*wanxiang.user_predict*T   # 上屏后的联想候选
     - punct_translator
     - script_translator
     - history_translator@history
@@ -98,7 +98,7 @@ engine:
     - lua_filter@*wanxiang.charset_filter       # 放replacer前面,全方位自定义的字符集过滤器，支持繁体字符集开放
     - lua_filter@*wanxiang.super_lookup         # 字词输入中反查辅助筛选
     - lua_filter@*wanxiang.custom_phrase        # 用户自定义置顶词与简码前置
-    - lua_filter@*wanxiang.context_reorder*F    # 用于输入编码后的上下文调频
+    - lua_filter@*wanxiang.user_predict*F       # 用于输入编码后的上下文调频
     - lua_filter@*wanxiang.auto_phrase          # 无感造词,英文造词
     - lua_filter@*wanxiang.super_comment_preedit  # 放其他需要注释处理器后面,会有清空注释的操作,超级注释模块，支持错词提示、辅助码显示，部件组字读音注释，支持个性化配置和关闭相应的功能，详情搜索super_comment进行详细配置
     - simplifier@s2t                            # 简转繁
@@ -306,22 +306,20 @@ super_comment:  # 超级注释模块，子项配置 true 开启，false 关闭
     fallback: "~"
 
 super_processor:
-  even_code_non_greedy: true  # 偶数编码逐字选词时非贪婪消耗，仅万象 Pro 生效
   enable_backspace_limit: true  # 开启/关闭退格限制
   enable_seg_loop: true  # 开启/关闭分词符（'）循环
   enable_tone_fallback: true  # 启用声调回退
-  enable_predict_space: false  # 启用联想空格打断，直接上屏空格并清空联想，对齐大厂，如果用原生librime-predict这个还有用留着
+  enable_predict_space: true  # 手机联想栏按空格输入空格，设为 false 可选词；桌面空格始终选词
   kp_number_mode: auto  # 小键盘模式 (auto / compose / select)
   limit_repeated: "8,40"  #格式："最大重复声母数,最大候选字数"
-  select_character: "[,]"  # 开启以词定字，自动拆解第一位上屏首字，第二位上屏尾字
-  # 下面这些写法都支持：
-  # select_character: "[,]"                      # [ 上屏首字，] 上屏尾字（推荐）
-  # select_character: "bracketleft, bracketright"  # [ 上屏首字，] 上屏尾字（英文全拼）
 
-context_reorder:
-  db_name: context_reorder
+user_predict:
+  db_name: predict  # 自动学习与手工联想共用的用户库
+  max_candidates: 5  # 弹出预测每轮最多显示几项
+  max_predictions: 3  # 最多连续预测几轮
   enable_fallback_reorder: false
   context_timeout: 5000
+  max_context_length: 8  # 自动学习的上文最多几个汉字
   custom_classifiers:
     - 个只名位口人头匹条群批伙多
     - 张把件台部块根颗粒滴片朵面扇顶栋座所辆艘架盏支枝杆

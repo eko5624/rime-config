@@ -35,9 +35,8 @@ switches:
   - name: super_tips  # 超级提示，表情、翻译、车牌、符号等对应关系数据，并可实现句号上屏，不开启则默认，影响的是segment.prompt参数，归属：super_tips.lua
     states: [提示关, 提示开]
     reset: 1
-  - name: context_reorder
-    states: [上下文关, 上下文开]  # 上下文调频
-    reset: 1
+  - options: [user_predict_off, user_predict_reorder, user_predict_post]
+    states: [关闭预测, 上下文调频, 弹出预测]
   - name: full_shape
     states: [ 半, 全 ]
     reset: 0
@@ -47,7 +46,7 @@ switches:
     
 engine:
   processors:
-    - lua_processor@*wanxiang.context_reorder*P  # 靠自己养的专属上下文调频工具
+    - lua_processor@*wanxiang.user_predict*P     # 上下文学习与预测开关
     - lua_processor@*wanxiang.super_processor    # KP小键盘、字母选词、符号快打、超强分词、重复限制、退格限制、声调回退、以词定字
     - lua_processor@*wanxiang.super_tips         # 超级提示模块：表情、简码、翻译、化学式、等等靠你想象
     - ascii_composer
@@ -65,6 +64,7 @@ engine:
     - punct_segmentor
     - fallback_segmentor
   translators:
+    - lua_translator@*wanxiang.user_predict*T   # 上屏后的联想候选
     - punct_translator
     - script_translator
     - history_translator@history
@@ -75,7 +75,7 @@ engine:
     - lua_translator@*unicode                   # Unicode
   filters:
     - lua_filter@*wanxiang.custom_phrase        # 用户自定义置顶词与简码前置
-    - lua_filter@*wanxiang.context_reorder*F    # 用于输入编码后的上下文调频
+    - lua_filter@*wanxiang.user_predict*F       # 用于输入编码后的上下文调频
     - lua_filter@*wanxiang.super_comment_preedit  # 放其他需要注释处理器后面,会有清空注释的操作,超级注释模块，支持错词提示、辅助码显示，部件组字读音注释，支持个性化配置和关闭相应的功能，详情搜索super_comment进行详细配置
     - simplifier@s2t                            # 简转繁
     - simplifier@s2hk                           # 简转港
@@ -258,10 +258,13 @@ super_processor:
   # select_character: "[,]"                      # [ 上屏首字，] 上屏尾字（推荐）
   # select_character: "bracketleft, bracketright"  # [ 上屏首字，] 上屏尾字（英文全拼）
 
-context_reorder:
-  db_name: context_reorder
+user_predict:
+  db_name: predict  # 自动学习与手工联想共用的用户库
+  max_candidates: 5  # 弹出预测每轮最多显示几项
+  max_predictions: 3  # 最多连续预测几轮
   enable_fallback_reorder: false
   context_timeout: 5000
+  max_context_length: 8  # 自动学习的上文最多几个汉字
   custom_classifiers:
     - 个只名位口人头匹条群批伙多
     - 张把件台部块根颗粒滴片朵面扇顶栋座所辆艘架盏支枝杆

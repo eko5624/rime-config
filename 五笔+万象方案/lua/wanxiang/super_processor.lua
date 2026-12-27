@@ -241,15 +241,19 @@ function M.init(env)
     env.enable_tone_fallback = true
     env.enable_limit_repeated = true
     env.enable_predict_space = true
-    env.pending_predict_space = false
     env.max_repeat = 8
     env.max_segments = 40
     env.is_t9 = false
     env.is_double_pinyin = false
+    env.even_code_pair_pattern = "^[a-z][a-z]$"
     if wanxiang.get_input_method_type then
         local im_type = wanxiang.get_input_method_type(env)
         env.is_t9 = im_type == "t9"
         env.is_double_pinyin = DOUBLE_PINYIN_TYPES[im_type] == true
+        if im_type == "mspy" or im_type == "sogou" or im_type == "ziguang" then
+            -- 分号仅作为这三种双拼的韵母码（ing），不能作为声母码。
+            env.even_code_pair_pattern = "^[a-z][a-z;]$"
+        end
     end
     -- [AuxBoundary] 仅万象 Pro 默认启用偶数编码选词非贪婪消耗。
     env.even_code_non_greedy = wanxiang.is_pro_scheme(env)
@@ -302,6 +306,9 @@ function M.init(env)
 
     -- [LetterSelector] 字母选词状态位
     env.ls_active = false 
+    env.ls_schema_id = engine.schema.schema_id
+    env.ls_page_size = engine.schema.page_size
+    env.ls_select_keys = ("qwertyuiop"):sub(1, env.ls_page_size)
 
     -- [ToneFallback] 声调容错
     env.tone_state = "idle"
@@ -340,12 +347,6 @@ function M.init(env)
 
     env.conn_update = context.update_notifier:connect(function(ctx)
         local input = ctx.input or ""
-        if env.pending_predict_space then
-            env.pending_predict_space = false
-            ctx:set_option("_dummy_predict_update", false)
-            ctx:clear()
-            env.engine:commit_text(" ")
-        end
         -- A. [ToneFallback] 执行声调压缩
         if env.enable_tone_fallback then
             local t_state = env.tone_state or "idle"
@@ -379,6 +380,7 @@ function M.init(env)
         -- C. [LetterSelector] 缓存激活状态
         -- punct 仅在 /数字 命令中启用字母选词，避免宽 punct 正则下
         -- /p!、/a' 等符号命令继续输入字母时被误当成候选选择键。
+        local was_active = env.ls_active
         env.ls_active = false
         if not ctx.composition:empty() then
             local s = ctx.composition:back()
@@ -393,6 +395,19 @@ function M.init(env)
 
             if s and (s:has_tag("number") or ndate_input or numeric_symbol) then
                 env.ls_active = true
+            end
+        end
+
+        -- 仅在字母选词状态切换时更新原生选字键，退出时恢复。
+        if env.ls_active ~= was_active then
+            local schema = env.engine.schema
+            if schema.schema_id == env.ls_schema_id then
+                if env.ls_active then
+                    env.ls_default_select_keys = schema.select_keys
+                    schema.select_keys = env.ls_select_keys
+                elseif schema.select_keys == env.ls_select_keys then
+                    schema.select_keys = env.ls_default_select_keys
+                end
             end
         end
 
@@ -432,16 +447,6 @@ local function handle_quick_symbol_intercept(key, env, ctx)
     return false
 end
 
--- [Predict Space] 联想空格接力起跑点
-local function handle_predict_space(key, env, ctx)
-    if not env.enable_predict_space then return false end
-    if (not ctx:is_composing() or ctx.input == "") and ctx:has_menu() then
-        env.pending_predict_space = true
-        ctx:set_option("_dummy_predict_update", true)
-        return true 
-    end
-    return false
-end
 -- [SuperSegmentation] 处理分词符 '
 local function handle_segmentation(key, env, ctx)
     if not env.enable_seg_loop then return false end
@@ -605,7 +610,10 @@ local function even_code_boundary(env, ctx, cand)
     local raw = input:sub(seg.start + 1)
     local lead = raw:sub(1, 1) == sep and 1 or 0
     local letters = raw:sub(lead + 1)
-    if not letters:match("^[a-z]+$") or #letters % 2 ~= 0 then return nil end
+    if #letters == 0 or #letters % 2 ~= 0 then return nil end
+    for i = 1, #letters, 2 do
+        if not letters:sub(i, i + 1):match(env.even_code_pair_pattern) then return nil end
+    end
 
     local txt = cand.text or ""
     local syllables = utf8.len(txt)
@@ -615,7 +623,6 @@ local function even_code_boundary(env, ctx, cand)
 
     local boundary = seg.start + lead + syllables * 2
     if cand._end ~= boundary + 1 then return nil end
-    if not input:sub(boundary + 1, boundary + 1):match("^[a-z]$") then return nil end
     return boundary
 end
 
@@ -663,8 +670,7 @@ local function handle_letter_select(key, env, ctx)
     local seg = ctx.composition:back()
     if not seg or not seg.menu then return false end
 
-    local page_size = tonumber(env.kp_page_size) or 10
-    if page_size < 1 then page_size = 10 end
+    local page_size = env.ls_page_size
     if idx > page_size then return false end
 
     local sel_index = seg.selected_index or 0
@@ -822,15 +828,16 @@ function M.func(key, env)
     end
 
     local kc = key.keycode
+    if ctx.caret_pos == 0 and ctx.input == "" then
+        local seg = ctx.composition:back()
+        if seg and seg:has_tag("prediction") then
+            return wanxiang.handle_prediction_key(key, env, ctx, seg)
+        end
+    end
 
     -- [AuxBoundary] 空格确认时保护偶数编码边界，未命中则交还原生编辑器。
     if kc == 0x20 and handle_even_code_space(key, env, ctx) then
         return wanxiang.RIME_PROCESS_RESULTS.kAccepted
-    end
-
-    -- [Predict Space] 联想空格
-    if kc == 0x20 then
-        if handle_predict_space(key, env, ctx) then return wanxiang.RIME_PROCESS_RESULTS.kAccepted end
     end
 
     -- 2. QuickSymbol 拦截 (a-z + /)
