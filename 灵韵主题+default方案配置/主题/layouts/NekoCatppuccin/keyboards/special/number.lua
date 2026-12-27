@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local A = require("actions")
-local K = require("layouts.factory")
-local Kit = require("layouts.kit")
-local F = require("style.metrics")
+local K = require("lib.factory")
+local Kit = require("lib.kit")
+local F = require("layout_metrics")
 
 local function num(style, click, long, label_symbol)
   return Kit.letter(style, {
@@ -43,7 +43,7 @@ local rows = {
       { tap = "0", long = "X" }),
     Kit.letter("func",
       { tap = ".", long = "S", label_symbol = { { text = "金额" } } }),
-    Kit.letter("enter",
+    Kit.letter(
       { tap = A.Enter, font = F.size.func })
   })
 }

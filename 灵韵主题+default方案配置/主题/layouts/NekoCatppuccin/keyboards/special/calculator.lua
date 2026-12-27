@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local A = require("actions")
-local K = require("layouts.factory")
-local Kit = require("layouts.kit")
-local F = require("style.metrics")
+local K = require("lib.factory")
+local Kit = require("lib.kit")
+local F = require("layout_metrics")
 
 local function spacer()
   return K.spacer(F.width.calc_spacer)
@@ -15,11 +15,11 @@ local function calc_row(keys)
 end
 
 local function calc_label(label, click, opts)
-  return K.text(label, click, opts)
+  return Kit.text(label, click, opts)
 end
 
 local function plain(click, long, label_symbol, opts)
-  return Kit.letter(nil, merge({
+  return Kit.letter(merge({
     tap = click,
     long = long,
     label_symbol = label_symbol and { { text = label_symbol } } or nil
@@ -73,7 +73,7 @@ local rows = {
     plain(","),
     plain("0"),
     plain("."),
-    Kit.letter("enter", { tap = A.Enter, font = F.size.calc })
+    Kit.letter({ tap = A.Enter, font = F.size.calc })
   }
 }
 

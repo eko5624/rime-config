@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local A = require("actions")
-local K = require("layouts.factory")
-local Kit = require("layouts.kit")
-local F = require("style.metrics")
+local K = require("lib.factory")
+local Kit = require("lib.kit")
+local F = require("layout_metrics")
 
 local function item(label, click)
   return Kit.text(label, click)
@@ -39,9 +39,9 @@ local rows = {
   Kit.row({
     Kit.letter("num", { tap = A.KeyboardDefault, label = "返回" }),
     item("数字", A.KeyboardNumber),
-    Kit.letter(nil, { tap = A.Space }),
+    Kit.letter({ tap = A.Space }),
     item("计算", A.KeyboardCalculator),
-    Kit.letter("enter",
+    Kit.letter(
       { tap = A.Enter, font = F.size.editor_enter, label = "回车" })
   })
 }

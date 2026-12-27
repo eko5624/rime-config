@@ -1,11 +1,11 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local A = require("actions")
-local K = require("layouts.factory")
-local Kit = require("layouts.kit")
-local F = require("style.metrics")
+local K = require("lib.factory")
+local Kit = require("lib.kit")
+local F = require("layout_metrics")
 
 local base = key {
-  fonts = { key = F.size.settings, symbol = 11 },
+  fonts = { key = F.size.settings, symbol = F.size.settings_icon },
   border = { color = "0x00" },
   key_back_color = "0x00"
 }
@@ -37,7 +37,7 @@ local rows = {
   setting_row({
     { A.Deploy, "部署" },
     { A.Sync, "同步" },
-    { A.ThemeReload, "刷新" },
+    { A.ReloadAll, "刷新" },
     { A.Restart, "重启" },
     { A.OpenLogcat, "日志" }
   }),
