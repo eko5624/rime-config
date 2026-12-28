@@ -60,7 +60,7 @@ end
 function K.space(opts)
   return key(merge({
     actions = {
-      click = A.Space,
+      click = action(merge(A.Space, A.SlideCursor)),
       long_click = A.VoiceAssist,
       swipe = { down = A.LiquidEmoji }
     },
