@@ -76,12 +76,12 @@ local function build_symbol(spec)
     if spec.symbol_as_text then
       return { { text = value } }
     end
-    return { { text = { " ", value }, align = "justify" } }
+    return { { text = { " ", value } } }
   end
   if value.text ~= nil then
     return { value }
   end
-  return { { text = value, align = "justify" } }
+  return { { text = value } }
 end
 
 --- 声明式字母/功能键
