@@ -28,10 +28,10 @@ local rows = {
   }),
   Kit.row({
     K.shift { width = F.width.wide_func },
-    Kit.letter("x", { tap = "z", up = A.SelectAll, label = " Z ", label_symbol = { { text = "ic@select-all" } }, popup = { "Z", "z" } }),
-    Kit.letter("c", { tap = "x", up = A.Copy, label = "X C", label_symbol = { { text = "ic@content-copy" } }, popup = { "X", "C", "x", "c" } }),
-    Kit.letter( { tap = "v", up = A.Paste, label = " V ", label_symbol = { { text = "ic@content-paste" } }, popup = { "V", "v" } }),
-    Kit.letter( { tap = "b", up = A.Cut, label = "B N", label_symbol = { { text = "ic@content-cut" } }, popup = { "B", "N", "b", "n" } }),
+    Kit.letter("x", { tap = "z", up = A.SelectAll, label = " Z ", label_symbol = { { text = "全选" } }, popup = { "Z", "z" } }),
+    Kit.letter("c", { tap = "x", up = A.Copy, label = "X C", label_symbol = { { text = "复制" } }, popup = { "X", "C", "x", "c" } }),
+    Kit.letter( { tap = "v", up = A.Paste, label = " V ", label_symbol = { { text = "粘贴" } }, popup = { "V", "v" } }),
+    Kit.letter( { tap = "b", up = A.Cut, label = "B N", label_symbol = { { text = "剪切" } }, popup = { "B", "N", "b", "n" } }),
     Kit.letter("n", { tap = "m", up = "/", label = " M ", label_symbol = { { text = "/" } }, popup = { "M", "m" } }),
     K.backspace { width = F.width.wide_func }
   }),
