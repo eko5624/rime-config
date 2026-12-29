@@ -84,8 +84,8 @@ function Rows.action_row(opts)
       width = F.width.wide_func
     }),
     Kit.letter("switch", {
-      tap = "/",
-      long = "/",
+      tap = ";",
+      long = ";",
       up = "'",
       down = A.HintSwitch,
       state = { has_menu = A.Semicolon },
@@ -96,8 +96,8 @@ function Rows.action_row(opts)
     }),
     Kit.letter({
       tap = ",",
-      long = "[",
-      up = "[",
+      long = "!",
+      up = "!",
       down = A.ThemeList,
       offset = { text = { y = F.offset.comma_text_y }, hint = { y = F.offset.func_hint_y } },
       font = F.size.func,
@@ -108,8 +108,8 @@ function Rows.action_row(opts)
     K.space { offset = { hint = { y = F.offset.func_hint_y } } },
     Kit.letter({
       tap = ".",
-      long = "]",
-      up = "]",
+      long = "?",
+      up = "?",
       down = A.SchemeList,
       offset = { text = { y = F.offset.period_text_y }, hint = { y = F.offset.func_hint_y } },
       font = F.size.func,

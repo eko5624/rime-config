@@ -12,27 +12,27 @@ local rows = {
     Kit.letter("e", { tap = "w", up = "\"", label = "W E", symbol = "\"", popup = { "W", "E", "w", "e" } }),
     Kit.letter( { tap = "r", up = "+", label = "R T", symbol = "+", popup = { "R", "T", "r", "t" } }),
     Kit.letter("t", { tap = "y", up = "-", down = A.KeyboardEditor, label = " Y ", symbol = "-", popup = { "Y", "y" } }),
-    Kit.letter("y", { tap = "u", up = ":", label = " U ", symbol = ":", popup = { "U", "u" } }),
-    Kit.letter("u", { tap = "i", up = "?", label = "I O", symbol = "?", popup = { "I", "O", "i", "o", "?", "¿" } }),
+    Kit.letter("y", { tap = "u", up = "[", label = " U ", symbol = "[", popup = { "U", "u" } }),
+    Kit.letter("u", { tap = "i", up = "]", label = "I O", symbol = "]", popup = { "I", "O", "i", "o" } }),
     Kit.letter( { tap = "p", up = "\\", label = " P ", symbol = "\\", popup = { "P", "p" } })
   }),
   Kit.row({
     K.spacer(F.width.main_spacer),
-    Kit.letter("s", { tap = "a", up = "×", label = " A ", symbol = "×", popup = { "A", "a" } }),
-    Kit.letter("d", { tap = "s", up = "÷", label = "S D", symbol = "÷", popup = { "S", "D", "s", "d" } }),
-    Kit.letter( { tap = "f", up = "<", label = "F G", symbol = "<", popup = { "F", "G", "f", "g" } }),
-    Kit.letter( { tap = "h", up = "=", label = " H ", symbol = "=", popup = { "H", "h" } }),
-    Kit.letter( { tap = "j", up = ">", label = "J K", symbol = ">", popup = { "J", "K", "j", "k" } }),
-    Kit.letter("k", { tap = "l", up = "'", label = " L ", symbol = "'", popup = { "L", "l", "·", "§" } }),
+    Kit.letter("s", { tap = "a", up = "@", label = " A ", symbol = "@", popup = { "A", "a" } }),
+    Kit.letter("d", { tap = "s", up = "*", label = "S D", symbol = "*", popup = { "S", "D", "s", "d" } }),
+    Kit.letter( { tap = "f", up = "=", label = "F G", symbol = "=", popup = { "F", "G", "f", "g" } }),
+    Kit.letter( { tap = "h", up = "%", label = " H ", symbol = "%", popup = { "H", "h" } }),
+    Kit.letter( { tap = "j", up = "(", label = "J K", symbol = "(", popup = { "J", "K", "j", "k" } }),
+    Kit.letter("k", { tap = "l", up = ")", label = " L ", symbol = ")", popup = { "L", "l" } }),
     K.spacer(F.width.main_spacer)
   }),
   Kit.row({
     K.shift { width = F.width.wide_func },
     Kit.letter("x", { tap = "z", up = A.SelectAll, label = " Z ", label_symbol = { { text = "ic@select-all" } }, popup = { "Z", "z" } }),
     Kit.letter("c", { tap = "x", up = A.Copy, label = "X C", label_symbol = { { text = "ic@content-copy" } }, popup = { "X", "C", "x", "c" } }),
-    Kit.letter( { tap = "v", up = A.Paste, down = A.WindowClipboard, label = " V ", label_symbol = { { text = "ic@content-paste" } }, popup = { "V", "v", A.VariantReplace } }),
+    Kit.letter( { tap = "v", up = A.Paste, label = " V ", label_symbol = { { text = "ic@content-paste" } }, popup = { "V", "v" } }),
     Kit.letter( { tap = "b", up = A.Cut, label = "B N", label_symbol = { { text = "ic@content-cut" } }, popup = { "B", "N", "b", "n" } }),
-    Kit.letter("n", { tap = "m", up = "~", label = " M ", label_symbol = { { text = "~" } }, popup = { "M", "m" } }),
+    Kit.letter("n", { tap = "m", up = "/", label = " M ", label_symbol = { { text = "/" } }, popup = { "M", "m" } }),
     K.backspace { width = F.width.wide_func }
   }),
   Rows.action_row({})
