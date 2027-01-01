@@ -874,7 +874,7 @@ base:
       - xform/(.)ou(\d)$/$1Ⓢ$2/
       - xform/in(\d)$/Ⓒ$1/
       - xlit/ⓆⓌⓇⓉⓎⓊⒺⒾⓄⓅⓈⒹⒻⒼⒽⓂⒿⒸⓀⓁⓏⓍⓋⒷⓃ/qwrtyueiopsdfghmjcklzxvbn/
-      - xform/^(al|ak|ay|os)(\d?)$//
+      - xform/^(al|ak|os)(\d?)$//
       - derive/^(..)(\d)$/$1/
       - derive/^(.).+(\d)$/$1$2/
 

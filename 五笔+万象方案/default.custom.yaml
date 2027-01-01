@@ -16,6 +16,25 @@ patch:
     - schema: wanxiang_abbrev       # 公共简码库
     - schema: wanxiang_phrase       # 用户词库
 
+# 无视预测开关的弹出式预测，键为一次完整上屏的文字，列表顺序即候选顺序。
+user_predict:
+  always_popup:
+    '@':
+      - qq.com
+      - 163.com
+      - gmail.com
+      - 126.com
+      - outlook.com
+      - icloud.com
+    # 命令续写示例。取消下方注释后，候选会接在单独上屏的 git 后面。
+    # 'git':
+    #   - ' status'
+    #   - ' add .'
+    #   - ' diff'
+    #   - ' commit -m '
+    #   - ' log --oneline'
+    #   - ' pull'
+    
   switcher:
     caption: 〈菜单项〉
     hotkeys:        # 弹出菜单的快捷键

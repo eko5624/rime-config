@@ -14,14 +14,9 @@ local unlearned = {full = 0, short = 0}
 local default_classifiers = "百千万亿个多只名位口头匹条群批伙张把件台部块根颗粒滴片朵面扇顶栋座所辆艘架盏支枝杆双对副套打串束排阵堆叠摞扎杯瓶盒包份碗锅盆桶袋罐盘次场局回趟顿番遍声项宗桩款步招年月天周岁秒分刻代期届任夜季本册篇首句段卷幅节堂门帖字行米寸尺里斤两吨克升元角毛笔"
 local default_symbols = "，。？！～"
 local default_particles = "吧呢吗啦嘛呀恩欸哒哈哇啊哦噢咯呗哟呦哎嗯么啥谁哪里儿了的过好行对成"
--- 首次装入处理器时登记一次。名称不以下划线开头，切方案时 Rime 保留编号。
--- 属性只存编号，词、候选、数据库句柄都随 Lua 组件释放。
-local session_property = "wanxiang.user_predict.session"
-local sessions = setmetatable({}, {__mode = "v"})
 -- 只要还有会话使用同名库，就共享句柄和诗句探测结果。
 local stores = setmetatable({}, {__mode = "v"})
 local character_sets = setmetatable({}, {__mode = "v"})
-local serial = 0
 
 local function now()
     return rime_api.get_time_ms and rime_api.get_time_ms() or os.time() * 1000
@@ -46,16 +41,33 @@ local function character_set(config, path, chars)
     return lookup
 end
 
+local function popup_rules(config)
+    local map = config:get_map("user_predict/always_popup")
+    if not map then return end
+    local rules = {}
+    for _, trigger in ipairs(map:keys()) do
+        local list = map:get(trigger):get_list()
+        if trigger ~= "" and list then
+            local menu, seen = {}, {}
+            for i = 0, list.size - 1 do
+                local value = list:get_value_at(i)
+                local text = value and value:get_string()
+                if text and text ~= "" and not seen[text] then
+                    menu[#menu + 1] = {text = text}
+                    seen[text] = true
+                end
+            end
+            if #menu > 0 then rules[trigger] = {menu = menu, depth = 0} end
+        end
+    end
+    if next(rules) then return rules end
+end
+
 local function start_number(s, env)
     s.number = true
     if not s.classifiers then
         s.classifiers = character_set(env.engine.schema.config, "user_predict/custom_classifiers", default_classifiers)
     end
-end
-
--- 官方 librime 先创建处理器，再创建翻译器和过滤器。后两者只在初始化时读取。
-local function attach_reader(env)
-    env.state = sessions[env.engine.context:get_property(session_property)]
 end
 
 local function database(s)
@@ -73,7 +85,7 @@ local function database(s)
 end
 
 local function clear_panel(s)
-    s.panel, s.request, s.depth = nil, nil, 0
+    s.panel, s.request, s.fixed_panel, s.depth = nil, nil, false, 0
 end
 
 local function end_context(s)
@@ -384,9 +396,8 @@ local function learn_sentence(s, parts)
     end
 end
 
-local function on_commit(s, ctx, env, direct)
-    if not s.mode then return end
-    local word, time = direct or ctx:get_commit_text(), now()
+local function learn_commit(s, ctx, env, word, direct)
+    local time = now()
     local length = han_length(word)
     local selected, index
     if not direct and s.panel and has_panel(ctx) then
@@ -444,35 +455,71 @@ local function read_direct_symbol(s, ctx, env)
     if not rec or rec.type ~= "raw" then return end
     local text = rec.text
     if s.symbols[text] then
-        on_commit(s, ctx, env, text)
+        learn_commit(s, ctx, env, text, true)
     elseif text:match("^%p$") or (#text > 1 and not han_length(text) and not text:match("^%d+$")) then
         reset(s)
     end
 end
 
+local function stop_updates(env)
+    if env.update then
+        env.update:disconnect()
+        env.update = nil
+    end
+end
+
 local function on_update(s, ctx, env)
-    if not s.request then read_direct_symbol(s, ctx, env) end
+    if s.mode and not s.request then read_direct_symbol(s, ctx, env) end
     local request = s.request
     s.request = nil
-    if request and ctx.input == "" and ctx.composition:empty() and s.mode == post then
-        local menu = predictions(s, request.text, request.fallback)
-        if #menu > 0 then
+    if request and ctx.input == "" and ctx.composition:empty() then
+        local menu = request.menu
+        if not menu and s.mode == post then menu = predictions(s, request.text, request.fallback) end
+        if menu and #menu > 0 then
             local seg = Segment(0, 0)
             seg.tags = {placeholder = true, prediction = true, [tag] = true}
             if ctx.composition:toSegmentation():add_segment(seg) then
-                s.panel, s.depth = menu, request.depth
+                s.panel, s.depth, s.fixed_panel = menu, request.depth, request.menu ~= nil
             end
         end
     elseif s.panel and (ctx.input ~= "" or not has_panel(ctx)) then
         clear_panel(s)
     end
+    if not s.mode and not s.panel then stop_updates(env) end
+end
+
+local function watch_updates(s, ctx, env)
+    if not env.update then
+        env.update = ctx.update_notifier:connect(function(c) on_update(s, c, env) end, 0)
+    end
+end
+
+local function on_commit(s, ctx, env)
+    if not (s.mode or s.popups) then return end
+    if s.fixed_panel and has_panel(ctx) then
+        reset(s)
+        return
+    end
+    local word = ctx:get_commit_text()
+    if s.mode then learn_commit(s, ctx, env, word) end
+
+    -- 只匹配完整的上屏文本。命中时复用空分段，关闭预测时也可点选。
+    local request = s.popups and s.popups[word]
+    if request and not ctx:get_option("ascii_mode") then
+        s.request = request
+        watch_updates(s, ctx, env)
+    end
 end
 
 local function on_delete(s, ctx)
+    local owned = s.panel and has_panel(ctx)
+    if owned and s.fixed_panel then
+        ctx:clear()
+        return
+    end
     if not s.mode then return end
     local cand = ctx:get_selected_candidate()
     if not cand then return end
-    local owned = s.panel and has_panel(ctx)
     if not owned and not eligible[cand.type] then return end
     if owned then
         for _, item in ipairs(s.panel) do
@@ -533,20 +580,21 @@ local function update_mode(env, ctx)
     end
     if s.mode == mode then return end
     s.mode = mode
-    if env.update then
-        env.update:disconnect()
-        env.update = nil
-    end
+    stop_updates(env)
     reset(s)
     if ctx.input == "" and has_panel(ctx) then ctx:clear() end
     -- 同步器枚举本机已有的 .userdb，首次开启后即可接收其他设备的学习记录。
     if mode then
         database(s)
-        env.update = ctx.update_notifier:connect(function(c) on_update(s, c, env) end, 0)
+        watch_updates(s, ctx, env)
     end
 end
 
 local P, T, F = {}, {}, {}
+-- 官方和 EVO 都在同一次方案初始化中依次创建 P、T、F。
+-- 只在初始化时传递引用，F 接收后清空。输入期间各窗口只读写自己的 env.state。
+local pending_state
+
 function P.init(env)
     local config, ctx = env.engine.schema.config, env.engine.context
     local s = {
@@ -556,20 +604,12 @@ function P.init(env)
         limit = config:get_int("user_predict/max_candidates") or 5,
         rounds = config:get_int("user_predict/max_predictions") or 3,
         max_context_length = config:get_int("user_predict/max_context_length") or 8,
+        popups = popup_rules(config),
         symbols = character_set(config, "user_predict/terminal_symbols", default_symbols),
         particles = character_set(config, "user_predict/terminal_particles", default_particles),
     }
     if s.max_context_length < 1 then s.max_context_length = 8 end
-    local id = ctx:get_property(session_property)
-    local first_use = id == ""
-    if first_use then
-        serial = serial + 1
-        id = tostring(serial)
-    end
-    s.id = id
     env.state = s
-    sessions[id] = s
-    if first_use then ctx:set_property(session_property, id) end
     env.enable_predict_space = config:get_bool("super_processor/enable_predict_space") ~= false
     env.commit = ctx.commit_notifier:connect(function(c) on_commit(s, c, env) end)
     env.delete = ctx.delete_notifier:connect(function(c) on_delete(s, c) end)
@@ -587,13 +627,14 @@ function P.init(env)
         end
     end, 0)
     update_mode(env, ctx)
+    pending_state = s
 end
 
 ---@param key KeyEvent
 ---@return ProcessResult
 function P.func(key, env)
     local s, ctx = env.state, env.engine.context
-    if not s.mode then return result.kNoop end
+    if not (s.mode or s.panel) then return result.kNoop end
     if s.refresh then
         s.refresh = false
         ctx:refresh_non_confirmed_composition()
@@ -621,6 +662,7 @@ function P.func(key, env)
             return result.kNoop
         end
     end
+    if not s.mode then return result.kNoop end
     local composing = ctx:is_composing()
     if back then
         if not s.backspacing and composing and ctx.input ~= "" then
@@ -643,7 +685,7 @@ end
 function P.fini(env)
     for _, conn in pairs({env.commit, env.delete, env.update, env.option, env.unhandled}) do conn:disconnect() end
     local s = env.state
-    if sessions[s.id] == s then sessions[s.id] = nil end
+    if pending_state == s then pending_state = nil end
     s.mode = nil
     local store = s.store
     if store then
@@ -661,7 +703,10 @@ function P.fini(env)
     env.state = nil
 end
 
-T.init = attach_reader
+function T.init(env)
+    env.state = pending_state
+end
+
 ---@param input string
 ---@param seg Segment
 function T.func(input, seg, env)
@@ -746,7 +791,15 @@ local function rank_window(s, window, prefix, shorter, last)
     end
 end
 
-F.init = attach_reader
+function F.init(env)
+    env.state, pending_state = pending_state, nil
+end
+
+function F.tags_match(seg, env)
+    local s = env.state
+    return s ~= nil and s.mode ~= nil and wanxiang.match_input_segment(seg, env)
+end
+
 ---@param input Translation
 function F.func(input, env)
     local s = env.state
@@ -755,10 +808,15 @@ function F.func(input, env)
         return
     end
     local ctx = env.engine.context
-    local prefix, shorter = prefixes(s)
     local code = ctx.input
-    local flip = s.fallback and code ~= "" and code == s.reverted
-    if code ~= "" and (prefix or flip) and not wanxiang.is_special_mode(ctx) then
+    if code == "" then
+        s.snapshot = nil
+        for cand in input:iter() do yield(cand) end
+        return
+    end
+    local prefix, shorter = prefixes(s)
+    local flip = s.fallback and code == s.reverted
+    if (prefix or flip) and not wanxiang.is_special_mode(ctx) then
         local window = {}
         local limit = flip and 2 or window_size
         local iter, source, control = input:iter()
