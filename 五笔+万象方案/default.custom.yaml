@@ -10,30 +10,25 @@ patch:
     - schema: wanxiang_zrm          # 万象自然码
     - schema: wanxiang_pinyin       # 万象拼音
     - schema: wanxiang_english      # 万象英文
-    - schema: radical_pinyin        # 拆字反查
-    - schema: wanxiang_reverse      # 五笔反查
-    - schema: wanxiang_mixedcode    # 中英文混合词汇
-    - schema: wanxiang_abbrev       # 公共简码库
-    - schema: wanxiang_phrase       # 用户词库
 
 # 无视预测开关的弹出式预测，键为一次完整上屏的文字，列表顺序即候选顺序。
-user_predict:
-  always_popup:
-    '@':
-      - qq.com
-      - 163.com
-      - gmail.com
-      - 126.com
-      - outlook.com
-      - icloud.com
-    # 命令续写示例。取消下方注释后，候选会接在单独上屏的 git 后面。
-    # 'git':
-    #   - ' status'
-    #   - ' add .'
-    #   - ' diff'
-    #   - ' commit -m '
-    #   - ' log --oneline'
-    #   - ' pull'
+  user_predict:
+    always_popup:
+      '@':
+        - qq.com
+        - 163.com
+        - gmail.com
+        - 126.com
+        - outlook.com
+        - icloud.com
+      # 命令续写示例。取消下方注释后，候选会接在单独上屏的 git 后面。
+      # 'git':
+      #   - ' status'
+      #   - ' add .'
+      #   - ' diff'
+      #   - ' commit -m '
+      #   - ' log --oneline'
+      #   - ' pull'
     
   switcher:
     caption: 〈菜单项〉
